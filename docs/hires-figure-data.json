@@ -1,0 +1,1 @@
+{"condition":{"sample_rate_hz":192000,"bits":24,"channels":2,"frames":192000,"signal":"nonmusical arithmetic fixture"},"bytes":{"pcm_payload":1152000,"wav_file":1152044,"r1_flac_file":844367,"ffmpeg_flac_file":869480},"wall_s":{"encode":0.07382,"decode":0.020544},"scope":"new single run including file I/O and process invocation; same PCM exactly; no general performance ranking"}

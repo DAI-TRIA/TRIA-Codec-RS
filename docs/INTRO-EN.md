@@ -1,6 +1,6 @@
 ---
 title: "A small audio codec for two standard formats"
-subtitle: "TRIA-Codec-RS 0.2.4 | Illustrated introduction"
+subtitle: "TRIA-Codec-RS 0.2.4 and CLI r1 | Illustrated introduction"
 author: "DAI0654-TRIA"
 date: "31 December 2026"
 ---
@@ -44,8 +44,20 @@ The report's second 128 kbps listening session with one listener was mixed. It i
 
 Reported benchmark throughput in audio-duration multiples: MP3 192 kbps encode 10.8×, decode 263.8×; FLAC encode 90.2×, decode 347.8×. Independent Cargo retest median (three runs, concurrent system load): MP3 encode/decode 6.4×/172.0×; FLAC 60.8×/220.1×. These are offline function timings, not hardware real-time guarantees or speed comparisons with LAME.
 
+# New check: high-resolution FLAC, without making the program larger
+
+CLI r1 fixes the help/version display and FLAC vendor string. The encoding algorithms and tables did not change. Independent regression confirms the same audio outputs; the full Cargo executable remains **625,032 B**. Original measurements above remain historical.
+
+Six rates (44.1 / 48 / 88.2 / 96 / 176.4 / 192 kHz), both 16/24-bit depths and mono/stereo were tested: **24 conditions, all 72 PCM comparisons exact**, and 24/24 settings independently recognized. This is FLAC testing; MP3's supported sample rates did not expand.
+
+![One-second artificial 192 kHz/24-bit stereo PCM and measured FLAC file sizes.](figures/hires.png)
+
+The new one-second arithmetic signal at 192 kHz/24-bit/stereo has 1,152,000 B PCM (input WAV 1,152,044 B). TRIA's complete FLAC is 844,367 B and FFmpeg's reference is 869,480 B. TRIA encoded in 0.07382 s and decoded in 0.020544 s, once with program start and file I/O included. All PCM reconstructed exactly. This is one input, not evidence of universal superiority and not the developer's earlier different high-resolution test.
+
+**Native 20-bit is not supported.** A 24-bit file containing 20 significant bits is treated as 24-bit. Native 20-bit WAV/FLAC and WAVE_FORMAT_EXTENSIBLE with 20 valid bits are rejected. For the full conditions see CLI-R1-VALIDATION.md.
+
 # Next steps
 
 Extend the independent rebuild to further platforms and broaden codec comparisons, pin bitrate/actual bytes, test different sounds and listeners, measure memory usage and expand unsupported formats. More technical data, definitions, limitations and source references are in PAPER-EN.md. Figures are ordinary numerical plots, not produced by a restored TRIA drawing engine.
 
-Created with extensive AI assistance: Gemini implemented and reported the codec; Dots checked its archive/source and prepared the explanation and figures under DAI0654-TRIA's direction. Research evidence does not equal external peer review. Original author-controlled material: Apache-2.0. Third-party materials retain their own terms. No audio, source codec code or private implementation is distributed with this note.
+Created with extensive AI assistance: Gemini implemented and reported the codec; Dots checked its archive/source and prepared the explanation and figures under DAI0654-TRIA's direction. Research evidence does not equal external peer review. Original author-controlled material: Apache-2.0. Third-party materials retain their own terms. Standard Huffman and related constant-table provenance and redistribution rights are unresolved (SOURCE-NOTICE.md); public distribution has not been performed. No audio, source codec code or private implementation is distributed with this note.

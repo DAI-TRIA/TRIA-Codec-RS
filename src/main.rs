@@ -22,14 +22,24 @@ use tria_codec::mp3::{
 use tria_codec::n6::{n6_consensus, n6_eval, Beat2, Beat3, Trit, W_CONSENSUS};
 use tria_codec::pcm::{read_wav, write_wav, PcmBuffer};
 
+const CLI_VERSION: &str = "0.2.4 (CLI r1)";
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
-        print_usage(&args[0]);
+        print_usage(&args[0], true);
         process::exit(1);
     }
 
     let res = match args[1].as_str() {
+        "--help" => {
+            print_usage(&args[0], false);
+            Ok(())
+        }
+        "--version" => {
+            println!("tria_codec {}", CLI_VERSION);
+            Ok(())
+        }
         "self-test" => run_self_test(),
         "bench" => run_bench(),
         "encode-flac" => cmd_encode_flac(&args[2..]),
@@ -38,7 +48,7 @@ fn main() {
         "decode-mp3" => cmd_decode_mp3(&args[2..]),
         "read-tags" => cmd_read_tags(&args[2..]),
         _ => {
-            print_usage(&args[0]);
+            print_usage(&args[0], true);
             Err(format!("unknown command: {}", args[1]))
         }
     };
@@ -49,10 +59,12 @@ fn main() {
     }
 }
 
-fn print_usage(prog: &str) {
-    eprintln!(
-        "TRIA Toolbox Codec (tria_codec 0.1.7, Apache-2.0)\n\
+fn print_usage(prog: &str, stderr: bool) {
+    let usage = format!(
+        "TRIA Toolbox Codec (tria_codec {}, Apache-2.0)\n\
          Usage:\n\
+           {} --help\n\
+           {} --version\n\
            {} self-test\n\
            {} bench\n\
            {} encode-flac <in.wav> <out.flac> [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]\n\
@@ -60,8 +72,13 @@ fn print_usage(prog: &str) {
            {} encode-mp3  <in.wav> <out.mp3> [128|192|320] [--no-short-blocks] [--no-reservoir] [--no-scalefac] [--no-preserve-detail] [--no-pink-fluctuation] [--fluctuation=adaptive|fixed|white|pink-indep|pink-linked] [--no-gain-coupling] [--no-ms-stereo] [--no-deadzone-feedback] [--no-adaptive-bw] [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]\n\
            {} decode-mp3  <in.mp3> <out.wav>\n\
            {} read-tags   <in.mp3|in.flac> [--extract-cover <out.img>]",
-        prog, prog, prog, prog, prog, prog, prog
+        CLI_VERSION, prog, prog, prog, prog, prog, prog, prog, prog, prog
     );
+    if stderr {
+        eprintln!("{}", usage);
+    } else {
+        println!("{}", usage);
+    }
 }
 
 fn parse_metadata_flags(flags: &[String]) -> Result<Option<AudioMetadata>, String> {
