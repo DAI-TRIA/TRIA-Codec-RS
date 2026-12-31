@@ -1,6 +1,6 @@
 # 0.2.6 WLS regeneration + CLI r1: independent validation / WLS再生成版の独立検証
 
-DAI0654-TRIA · 2026-12-31 · Separate research candidate, not a claim of public-release clearance.
+DAI-TRIA · 2026-12-31 · Separate research candidate, not a claim of public-release clearance.
 
 ## Source and change scope / 正本・変更範囲
 

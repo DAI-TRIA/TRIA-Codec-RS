@@ -1,6 +1,6 @@
 # TRIA Codec RS 0.2.6 — WLS window and provenance revision
 
-**DAI0654-TRIA · 31 December 2026 · Technical research addendum**
+**DAI-TRIA · 31 December 2026 · Technical research addendum**
 
 This accompanies the earlier 0.2.6 CLI-r1 paper and illustrated introduction. Those documents retain the measurements of their actual source revisions; they do not describe the new coefficient values. “Public-ready” is the upstream archive label, not legal certification.
 

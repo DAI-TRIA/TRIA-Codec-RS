@@ -1,7 +1,7 @@
 ---
 title: "TRIA-Codec-RS: a compact Rust audio codec with ternary decision control"
 subtitle: "Historical version 0.2.4 research; v0.2.5–0.2.6 transition and independent validation"
-author: "DAI0654-TRIA"
+author: "DAI-TRIA"
 date: "31 December 2026 | Research preprint candidate"
 ---
 # Abstract
@@ -309,4 +309,4 @@ No third-party audio or MIDI is included. The acquisition and redistribution ent
 
 # Attribution, availability and rights
 
-DAI0654-TRIA directed the research and retained final decisions. GPT, Gemini and MUSE were used throughout TRIA development; this codec was implemented and reported by Gemini, with Dots assisting independent record/source audit, numerical checks, this paper, translation and figures. Internal AI review is not external peer review. Figure generation uses Matplotlib; it is not claimed to be produced by TRIA. The publication package includes selected non-audio numerical summaries, document and plot sources, not original code, model weights, private design records, recordings or MIDI. Original author-controlled text, diagrams and data summaries are offered under Apache-2.0 to the extent of rights held; third-party standards, software, papers, datasets and trademarks retain their terms.
+DAI-TRIA directed the research and retained final decisions. GPT, Gemini and MUSE were used throughout TRIA development; this codec was implemented and reported by Gemini, with Dots assisting independent record/source audit, numerical checks, this paper, translation and figures. Internal AI review is not external peer review. Figure generation uses Matplotlib; it is not claimed to be produced by TRIA. The publication package includes selected non-audio numerical summaries, document and plot sources, not original code, model weights, private design records, recordings or MIDI. Original author-controlled text, diagrams and data summaries are offered under Apache-2.0 to the extent of rights held; third-party standards, software, papers, datasets and trademarks retain their terms.

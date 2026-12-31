@@ -1,7 +1,7 @@
 ---
 title: "A small audio codec for two standard formats"
 subtitle: "TRIA-Codec-RS 0.2.4–0.2.6 | Illustrated introduction"
-author: "DAI0654-TRIA"
+author: "DAI-TRIA"
 date: "31 December 2026"
 ---
 # At a glance: 0.2.6 (CLI r1)
@@ -86,4 +86,4 @@ This is the full program size, not the old measurement-only encoder wrappers. No
 
 Extend the independent rebuild to further platforms and broaden codec comparisons, pin bitrate/actual bytes, test different sounds and listeners, measure memory usage and expand unsupported formats. More technical data, definitions, limitations and source references are in PAPER-EN.md. Figures are ordinary numerical plots, not produced by a restored TRIA drawing engine.
 
-Created with extensive AI assistance: Gemini implemented and reported the codec; Dots checked its archive/source and prepared the explanation and figures under DAI0654-TRIA's direction. Research evidence does not equal external peer review. Original author-controlled material: Apache-2.0. Third-party materials retain their own terms. Standard Huffman and related constant-table provenance and redistribution rights are unresolved (SOURCE-NOTICE.md); public distribution has not been performed. No audio, source codec code or private implementation is distributed with this note.
+Created with extensive AI assistance: Gemini implemented and reported the codec; Dots checked its archive/source and prepared the explanation and figures under DAI-TRIA's direction. Research evidence does not equal external peer review. Original author-controlled material: Apache-2.0. Third-party materials retain their own terms. Standard Huffman and related constant-table provenance and redistribution rights are unresolved (SOURCE-NOTICE.md); public distribution has not been performed. No audio, source codec code or private implementation is distributed with this note.

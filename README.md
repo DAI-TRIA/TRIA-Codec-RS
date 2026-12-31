@@ -106,9 +106,9 @@ MP3では改訂したポリフェーズ窓、過渡音ブロック切替、ス�
 
 ## Development / 開発について
 
-I direct the research, define the constraints and make final decisions as DAI0654-TRIA. Development uses GPT, Gemini, MUSE and Dots extensively, including exploratory ideas, design, implementation, testing, independent internal checks, documentation and translation. Gemini implemented the codec; Dots performed independent rebuilds and tests and prepared the research documents. AI translates and prepares English text under my supervision. Internal checks are not external peer review.
+I direct the research, define the constraints and make final decisions as DAI-TRIA (formerly DAI0654-TRIA). Development uses GPT, Gemini, MUSE and Dots extensively, including exploratory ideas, design, implementation, testing, independent internal checks, documentation and translation. Gemini implemented the codec; Dots performed independent rebuilds and tests and prepared the research documents. AI translates and prepares English text under my supervision. Internal checks are not external peer review.
 
-DAI0654-TRIAが研究の方向・制約・最終判断を担っています。GPT、Gemini、MUSE、Dotsを全面的に活用し、設計、実装、試験、独立内部確認、文書作成・翻訳を進めています。コーデック実装はGemini、独立再ビルド・試験・研究文書化はDotsが担当。AIによる翻訳・英文作成をDAI0654-TRIAが監修しています。内部確認は外部査読ではありません。
+DAI-TRIA（旧 DAI0654-TRIA）が研究の方向・制約・最終判断を担っています。GPT、Gemini、MUSE、Dotsを全面的に活用し、設計、実装、試験、独立内部確認、文書作成・翻訳を進めています。コーデック実装はGemini、独立再ビルド・試験・研究文書化はDotsが担当。AIによる翻訳・英文作成をDAI-TRIAが監修しています。内部確認は外部査読ではありません。
 
 Original author-controlled materials are offered under [Apache-2.0](LICENSE); third-party works, standards, tools and trademarks retain their respective terms. See [runtime notices](licenses/README.md) for the Rust standard library and runtime. [Source-provenance notice](SOURCE-NOTICE.md) and [provenance record](PROVENANCE.md) distinguish the regenerated WLS window from normative table provenance and remaining redistribution-rights questions. Support is entirely optional; nothing is required to use the source under its license.
 
