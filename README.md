@@ -2,14 +2,14 @@
 
 # TRIA-Codec-RS
 
-### FLACもMP3も、682KBのバイナリ1つで。
 ### One 682 KB binary. FLAC and MP3, both directions.
-
-エンコードもデコードも、直接変換も、MP3経由プレビューも。<br>
-外部Rustクレート0。標準形式のまま、内部判断だけ三値制御。
+### FLACもMP3も、682KBのバイナリ1つで。
 
 Encode, decode, convert FLAC straight to MP3, or preview a FLAC file<br>
 through MP3 without writing an MP3 file. Zero external Rust crates.
+
+エンコードもデコードも、直接変換も、MP3経由プレビューも。<br>
+外部Rustクレート0。標準形式のまま、内部判断だけ三値制御。
 
 | 682,376 B | 5 / 6 | 67.4× | 7.6× |
 |:---:|:---:|:---:|:---:|
@@ -17,35 +17,35 @@ through MP3 without writing an MP3 file. Zero external Rust crates.
 
 </div>
 
-## できること / What it does
+## What it does / できること
 
 | | |
 |---|---|
-| **FLAC encode / decode** | 可逆。試験条件でPCM完全一致 / Lossless, exact PCM restoration in tested cases |
+| **FLAC encode / decode** | Lossless, exact PCM restoration in tested cases / 可逆。試験条件でPCM完全一致 |
 | **MP3 encode / decode** | MPEG-1 Layer III、CBR 128/192/320 kbps |
-| **FLAC → MP3 直接変換** | フォルダ一括変換、タグ・カバー画像引継ぎ / Folder batch, tags and cover art carried over |
-| **FLACをMP3経由で再生** | `stream-pcm --via-mp3` — MP3ファイルを作らずプレビューPCMを出力 / MP3-preview PCM, no MP3 file written |
-| **リサンプル / Resampling** | 帯域制限sinc / Band-limited sinc |
-| **RAW PCM出力** | ヘッダなしs16le/s24le、プレイヤーへパイプ可能 / Headerless, pipe-ready |
-| **タグ付け / Tagging** | メタデータ・カバー画像 / Metadata and cover art |
+| **Direct FLAC → MP3** | Folder batch, tags and cover art carried over / フォルダ一括変換、タグ・カバー画像引継ぎ |
+| **Play FLAC through MP3** | `stream-pcm --via-mp3` — MP3-preview PCM, no MP3 file written / MP3ファイルを作らずプレビューPCMを出力 |
+| **Resampling / リサンプル** | Band-limited sinc / 帯域制限sinc |
+| **Raw PCM output** | Headerless s16le/s24le, pipe-ready / ヘッダなし、プレイヤーへパイプ可能 |
+| **Tagging / タグ付け** | Metadata and cover art / メタデータ・カバー画像 |
 
-## 何が凄いのか / Why it stands out
-
-**定番に、局所的に勝っている。** FFmpeg既定のlibmp3lameとの独立比較（同一デコーダー、人工1秒信号2種）で、公称ビットレート6条件中5条件、TRIAのMP3エンコーダーの波形SNRが上回りました。320 kbps固定複合音では敗北（49.17 dB対77.19 dB）。全面的な優位ではなく、局所的な勝利です。SNRは聴感評価でもありません。
+## Why it stands out / 何が凄いのか
 
 **It locally beats the standard.** In an independent comparison against FFmpeg's default libmp3lame (same decoder, two artificial one-second signals), TRIA's MP3 encoder had higher waveform SNR in 5 of 6 nominal-bitrate tests — and lost the 320 kbps fixed-tone test (49.17 dB vs 77.19 dB). A local win, not a universal one; SNR is not a listening score.
 
-![Waveform SNR vs LAME, five synthetic diagnostics at 128 kbps (historical developer report)](docs/figures/snr.png)
+**定番に、局所的に勝っている。** FFmpeg既定のlibmp3lameとの独立比較（同一デコーダー、人工1秒信号2種）で、公称ビットレート6条件中5条件、TRIAのMP3エンコーダーの波形SNRが上回りました。320 kbps固定複合音では敗北（49.17 dB対77.19 dB）。全面的な優位ではなく、局所的な勝利です。SNRは聴感評価でもありません。
 
-**小さい。** 両コーデック・双方向・タグ・リサンプル・直接変換込みで682,376 B、外部Rustクレート0。
+![Waveform SNR vs LAME, five synthetic diagnostics at 128 kbps (historical developer report)](docs/figures/snr.png)
 
 **Small.** Both codecs, both directions, tagging, resampling and direct conversion in 682,376 B, zero external Rust crates.
 
-**速い。** 5秒44.1 kHzステレオの関数ベンチ（ファイルI/O除く）で、FLACエンコード実時間の67.4倍、MP3 192 kbpsエンコード7.6倍。デコードは349.8倍／161.3倍。
+**小さい。** 両コーデック・双方向・タグ・リサンプル・直接変換込みで682,376 B、外部Rustクレート0。
 
 **Fast.** Five-second 44.1 kHz stereo function benchmark (file I/O excluded): FLAC encode 67.4× realtime, MP3 192 kbps encode 7.6×; decode 349.8× / 161.3×.
 
-## すぐ試す / Quick start
+**速い。** 5秒44.1 kHzステレオの関数ベンチ（ファイルI/O除く）で、FLACエンコード実時間の67.4倍、MP3 192 kbpsエンコード7.6倍。デコードは349.8倍／161.3倍。
+
+## Quick start / すぐ試す
 
 ```sh
 cargo build --release --offline --locked
@@ -58,9 +58,9 @@ cargo build --release --offline --locked
 ./target/release/tria_codec stream-pcm  input.flac --via-mp3 128 --rate 48000 > preview.raw
 ```
 
-同梱のLinux実行ファイルは `./bin/tria_codec`。既存ファイルを上書きする可能性があるため、出力には新しいファイル名を指定してください。詳細・検証条件・限界は以下に続きます。
-
 The bundled Linux executable is `./bin/tria_codec`. Use a new output filename each time — the CLI can overwrite existing files. Details, validation conditions and limits follow below.
+
+同梱のLinux実行ファイルは `./bin/tria_codec`。既存ファイルを上書きする可能性があるため、出力には新しいファイル名を指定してください。詳細・検証条件・限界は以下に続きます。
 
 ---
 
