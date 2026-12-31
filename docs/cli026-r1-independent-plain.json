@@ -1,0 +1,159 @@
+{
+  "old": {
+    "sha256": "acafec08bd3feb33468b51e043fb77eb388b1188449272de906d6a2d6596e8b5",
+    "bytes": 682376,
+    "--help": {
+      "status": 1,
+      "stdout_first": [],
+      "stderr_first": [
+        "TRIA Toolbox Codec (tria_codec 0.2.6, Apache-2.0)"
+      ]
+    },
+    "--version": {
+      "status": 1,
+      "stdout_first": [],
+      "stderr_first": [
+        "TRIA Toolbox Codec (tria_codec 0.2.6, Apache-2.0)"
+      ]
+    },
+    "invalid-test-operation": {
+      "status": 1,
+      "stdout_first": [],
+      "stderr_first": [
+        "TRIA Toolbox Codec (tria_codec 0.2.6, Apache-2.0)"
+      ]
+    }
+  },
+  "r1": {
+    "sha256": "b4323ce7f70228f1fe2792e251e6aeca2de8079f9cc45d4e6da4dd4f4ac8ccca",
+    "bytes": 727432,
+    "--help": {
+      "status": 0,
+      "stdout_first": [
+        "TRIA Toolbox Codec (tria_codec 0.2.6 CLI r1, Apache-2.0)"
+      ],
+      "stderr_first": []
+    },
+    "--version": {
+      "status": 0,
+      "stdout_first": [
+        "tria_codec 0.2.6 (CLI r1)"
+      ],
+      "stderr_first": []
+    },
+    "invalid-test-operation": {
+      "status": 1,
+      "stdout_first": [],
+      "stderr_first": [
+        "TRIA Toolbox Codec (tria_codec 0.2.6 CLI r1, Apache-2.0)"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "operation": "tagged FLAC",
+      "source_PCM_sha": "7051cbda6d0460d7db0bf38de751f08a5f1445c2b4c31de1adeb58e702a16b15",
+      "old_vendor": "TRIA-Codec-RS 0.1.7",
+      "new_vendor": "TRIA-Codec-RS 0.2.6",
+      "metadata_except_vendor_and_frames_equal": true,
+      "FFmpeg_exact_both": true,
+      "bytes": 829948
+    },
+    {
+      "operation": "flac-to-mp3",
+      "kbps": 128,
+      "bytes": 16901,
+      "MP3_SHA": "a9e05d8a3e60d7d1938c59c4dcd6181133c494295976ecd45e059cd4bf6ce2de",
+      "all_bytes_equal": true
+    },
+    {
+      "operation": "flac-to-mp3",
+      "kbps": 320,
+      "bytes": 41978,
+      "MP3_SHA": "e0d679fc9fc720bbc18359fe6317aac13743c0c607f6abc6453e3ca429a77b8b",
+      "all_bytes_equal": true
+    },
+    {
+      "operation": "direct stream",
+      "fs": 192000,
+      "bits": 16,
+      "bytes": 768000,
+      "PCM_SHA": "78c833a8f14406cd4a4c4f91f58d71b7193200f387850fabec64e6bfa9f876e8",
+      "equal": true,
+      "original_PCM_exact": false
+    },
+    {
+      "operation": "direct stream",
+      "fs": 192000,
+      "bits": 24,
+      "bytes": 1152000,
+      "PCM_SHA": "7051cbda6d0460d7db0bf38de751f08a5f1445c2b4c31de1adeb58e702a16b15",
+      "equal": true,
+      "original_PCM_exact": true
+    },
+    {
+      "operation": "direct stream",
+      "fs": 44100,
+      "bits": 16,
+      "bytes": 176400,
+      "PCM_SHA": "86e2629220f3b1cbc9342411612009b3a5a4a6f57081c497ee939fbd0ed5019c",
+      "equal": true,
+      "original_PCM_exact": false
+    },
+    {
+      "operation": "direct stream",
+      "fs": 44100,
+      "bits": 24,
+      "bytes": 264600,
+      "PCM_SHA": "fd42b3b4e35fbefba62aa00979a7a2423a06dcb78752f67829328b0bfcce5997",
+      "equal": true,
+      "original_PCM_exact": false
+    },
+    {
+      "operation": "direct stream",
+      "fs": 48000,
+      "bits": 16,
+      "bytes": 192000,
+      "PCM_SHA": "eda4b60299489c8b28abfc5440213ee50eff180f16e4261bea8448838ae147b3",
+      "equal": true,
+      "original_PCM_exact": false
+    },
+    {
+      "operation": "direct stream",
+      "fs": 48000,
+      "bits": 24,
+      "bytes": 288000,
+      "PCM_SHA": "e6d225acd4fd83f08baee02e10bccfa26d3ada991c65e1389215b5677f209f58",
+      "equal": true,
+      "original_PCM_exact": false
+    },
+    {
+      "operation": "via 128 preview",
+      "fs": 48000,
+      "bits": 16,
+      "bytes": 200620,
+      "frames": 50155,
+      "equal": true,
+      "MP3_lossy": true
+    },
+    {
+      "operation": "via 128 preview",
+      "fs": 48000,
+      "bits": 24,
+      "bytes": 300930,
+      "frames": 50155,
+      "equal": true,
+      "MP3_lossy": true
+    },
+    {
+      "operation": "decode-flac --rate 48000",
+      "WAV_bytes": 288044,
+      "WAV_equal": true
+    },
+    {
+      "operation": "invalid rate zero",
+      "both_rejected_stdout_empty": true
+    }
+  ],
+  "scope": "Finite synthetic signal regression. No DAC hardware, gapless, fixed-memory or broad codec conformance certification. MP3 and resampling are lossy."
+}

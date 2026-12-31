@@ -1,16 +1,20 @@
 ---
 title: "A small audio codec for two standard formats"
-subtitle: "TRIA-Codec-RS 0.2.4 and CLI r1 | Illustrated introduction"
+subtitle: "TRIA-Codec-RS 0.2.4–0.2.6 | Illustrated introduction"
 author: "DAI0654-TRIA"
 date: "31 December 2026"
 ---
+# At a glance: 0.2.6 (CLI r1)
+
+The latest independently measured unified Linux executable is **682,376 B (about 666 KiB)**, including both codecs and direct conversion/PCM output; 0.2.4 was 625,032 B. CLI r1 corrected help/version and FLAC vendor only, with identical tested audio results and no executable-size increase from upstream 0.2.6. The earlier encoder-only and LAME quality measurements below are historical 0.2.4 results.
+
 # What was actually built?
 
 A Rust implementation of two familiar audio formats, FLAC (lossless) and MP3 (lossy), with encoding and decoding for both. It does not need to launch FFmpeg to encode sound. A regular compatible player can decode its supported output; the development tests checked this with FFmpeg. No original recording or large learned model is required inside the codec.
 
 The MP3 encoder decides which spectral information to keep under a limited bit budget. Instead of a single yes/no choice, some controls use three values: decrease, hold, increase. Several ternary digits can express a larger signed priority. It also distinguishes short transients from sustained sound and uses feedback from reconstructed coefficients to choose candidates. This is a different way of making encoding decisions, not a new MP3 file format.
 
-# How small is the encoder?
+# How small was the original v0.2.4 encoder?
 
 ![Source sizes, full CLI builds and minimal encoder wrappers.](figures/size.png)
 
@@ -55,6 +59,28 @@ Six rates (44.1 / 48 / 88.2 / 96 / 176.4 / 192 kHz), both 16/24-bit depths and m
 The new one-second arithmetic signal at 192 kHz/24-bit/stereo has 1,152,000 B PCM (input WAV 1,152,044 B). TRIA's complete FLAC is 844,367 B and FFmpeg's reference is 869,480 B. TRIA encoded in 0.07382 s and decoded in 0.020544 s, once with program start and file I/O included. All PCM reconstructed exactly. This is one input, not evidence of universal superiority and not the developer's earlier different high-resolution test.
 
 **Native 20-bit is not supported.** A 24-bit file containing 20 significant bits is treated as 24-bit. Native 20-bit WAV/FLAC and WAVE_FORMAT_EXTENSIBLE with 20 valid bits are rejected. For the full conditions see CLI-R1-VALIDATION.md.
+
+# What can the new v0.2.6 do?
+
+Independent compilation of the complete upstream v0.2.6 CLI (Rust 1.63/Linux x86-64) measured **682,376 B, about 666 KiB**. That is 57,344 B more than the old 625,032 B executable, and still includes both encoders, both decoders, tagging, conversion and the raw PCM pipe. Final CLI r1 retains the same 682,376 B and independently tested audio equality; old and new output paths matched, except the corrected FLAC vendor string. This is binary size, not RAM or audio-file size.
+
+![File conversion and PCM pipe pathways.](figures/codec026-flow.png)
+
+Now a FLAC can be converted directly to a standard MP3 without first writing a WAV. The text tags and synthetic cover image survived the independent test; batch conversion also worked on two test FLACs. The hifi source can be converted to a supported playback rate. One second 192 kHz stereo PCM decoded directly at 48 kHz yields 48,000 frames, 288,000 B at 24-bit or 192,000 B at 16-bit. At native rate it restores the original PCM exactly; resampling is not lossless.
+
+The independent anti-alias check measured 103.97 dB SNR at 44.1 kHz and 100.33 dB at 48 kHz against a pure 1 kHz reference (left channel, selected central interval of a particular 1 kHz+48 kHz input). Those numbers are not a guaranteed minimum filter attenuation over every frequency.
+
+A special MP3 preview route gave 50,155 frames (about 1.045 seconds) from the one-second input, including extra delay/padding. Its 24-bit output is an expanded 16-bit result, not new 24-bit detail. Native 20-bit remains unsupported. Physical DAC playback and gapless playback are not verified.
+
+# Why the pipe is not yet real-time streaming
+
+![Measured memory and time to first byte for one- and five-second synthetic files.](figures/codec026-memory.png)
+
+The raw PCM pipe has been verified using FFmpeg as receiver. But the program decodes and converts the entire file before sending bytes. Post-exec measured memory was about 8 MiB for a one-second input and about 33 MiB for a five-second input, and five-second MP3 preview first output arrived after about 2.40 seconds (one Linux run). The exact memory peak could be higher than sampled. This is not a fixed-memory or realtime device guarantee. Native PCM restoration, rate conversion and MP3 preview have different fidelity properties. All new tests used artificial nonmusical signals; they do not rerun the older LAME quality comparisons.
+
+![Unified executable measurements for the original and new releases.](figures/codec026-size.png)
+
+This is the full program size, not the old measurement-only encoder wrappers. No equal-function LAME/FFmpeg binary-size comparison was performed. Existing-output overwrite and immediate-directory-only batch semantics are unchanged; use a fresh output path. The separate 026-VALIDATION.md records the independent r1 regression, including help/version, exact FLAC restoration and output bytes matching the base 0.2.6 format operations.
 
 # Next steps
 

@@ -1,6 +1,6 @@
 [package]
 name = "tria_codec"
-version = "0.2.4"
+version = "0.2.6"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure-Rust zero-dependency FLAC and MP3 encoder/decoder with TRIA N6 & multi-beat ternary logic for TRIA Toolbox"

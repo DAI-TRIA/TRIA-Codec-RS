@@ -6,6 +6,8 @@
 use std::env;
 use std::f64::consts::PI;
 use std::fs;
+use std::io::{self, Write};
+use std::path::Path;
 use std::process;
 use std::time::Instant;
 
@@ -21,23 +23,23 @@ use tria_codec::mp3::{
 };
 use tria_codec::n6::{n6_consensus, n6_eval, Beat2, Beat3, Trit, W_CONSENSUS};
 use tria_codec::pcm::{read_wav, write_wav, PcmBuffer};
-
-const CLI_VERSION: &str = "0.2.4 (CLI r1)";
+use tria_codec::resample::resample_pcm;
+use tria_codec::{decode_audio_for_dac, preview_via_mp3, transcode_flac_to_mp3};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
-        print_usage(&args[0], true);
+        eprintln!("{}", usage(&args[0]));
         process::exit(1);
     }
 
     let res = match args[1].as_str() {
-        "--help" => {
-            print_usage(&args[0], false);
+        "--help" if args.len() == 2 => {
+            println!("{}", usage(&args[0]));
             Ok(())
         }
-        "--version" => {
-            println!("tria_codec {}", CLI_VERSION);
+        "--version" if args.len() == 2 => {
+            println!("tria_codec {} (CLI r1)", option_env!("CARGO_PKG_VERSION").unwrap_or("0.2.6"));
             Ok(())
         }
         "self-test" => run_self_test(),
@@ -45,10 +47,12 @@ fn main() {
         "encode-flac" => cmd_encode_flac(&args[2..]),
         "decode-flac" => cmd_decode_flac(&args[2..]),
         "encode-mp3" => cmd_encode_mp3(&args[2..]),
+        "flac-to-mp3" => cmd_flac_to_mp3(&args[2..]),
+        "stream-pcm" => cmd_stream_pcm(&args[2..]),
         "decode-mp3" => cmd_decode_mp3(&args[2..]),
         "read-tags" => cmd_read_tags(&args[2..]),
         _ => {
-            print_usage(&args[0], true);
+            eprintln!("{}", usage(&args[0]));
             Err(format!("unknown command: {}", args[1]))
         }
     };
@@ -59,26 +63,22 @@ fn main() {
     }
 }
 
-fn print_usage(prog: &str, stderr: bool) {
-    let usage = format!(
-        "TRIA Toolbox Codec (tria_codec {}, Apache-2.0)\n\
+fn usage(prog: &str) -> String {
+    format!(
+        "TRIA Toolbox Codec (tria_codec {} CLI r1, Apache-2.0)\n\
          Usage:\n\
-           {} --help\n\
-           {} --version\n\
+           {} --help | --version\n\
            {} self-test\n\
            {} bench\n\
            {} encode-flac <in.wav> <out.flac> [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]\n\
-           {} decode-flac <in.flac> <out.wav>\n\
-           {} encode-mp3  <in.wav> <out.mp3> [128|192|320] [--no-short-blocks] [--no-reservoir] [--no-scalefac] [--no-preserve-detail] [--no-pink-fluctuation] [--fluctuation=adaptive|fixed|white|pink-indep|pink-linked] [--no-gain-coupling] [--no-ms-stereo] [--no-deadzone-feedback] [--no-adaptive-bw] [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]\n\
+           {} decode-flac <in.flac> <out.wav> [--rate <Hz>]\n\
+           {} encode-mp3  <in.wav|in.flac> <out.mp3> [128|192|320] [--no-short-blocks] [--no-reservoir] [--no-scalefac] [--no-preserve-detail] [--no-pink-fluctuation] [--fluctuation=adaptive|fixed|white|pink-indep|pink-linked] [--no-gain-coupling] [--no-ms-stereo] [--no-deadzone-feedback] [--no-adaptive-bw] [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]\n\
+           {} flac-to-mp3 <in.flac|in_dir> <out.mp3|out_dir> [128|192|320] [encode-mp3 options & metadata override flags...]\n\
+           {} stream-pcm  <in.flac|in.mp3|in.wav> [--rate <Hz>] [--via-mp3 128|192|320] [--s24le]\n\
            {} decode-mp3  <in.mp3> <out.wav>\n\
            {} read-tags   <in.mp3|in.flac> [--extract-cover <out.img>]",
-        CLI_VERSION, prog, prog, prog, prog, prog, prog, prog, prog, prog
-    );
-    if stderr {
-        eprintln!("{}", usage);
-    } else {
-        println!("{}", usage);
-    }
+        option_env!("CARGO_PKG_VERSION").unwrap_or("0.2.6"), prog, prog, prog, prog, prog, prog, prog, prog, prog, prog
+    )
 }
 
 fn parse_metadata_flags(flags: &[String]) -> Result<Option<AudioMetadata>, String> {
@@ -149,16 +149,38 @@ fn cmd_encode_flac(args: &[String]) -> Result<(), String> {
 
 fn cmd_decode_flac(args: &[String]) -> Result<(), String> {
     if args.len() < 2 {
-        return Err("usage: decode-flac <in.flac> <out.wav>".to_string());
+        return Err("usage: decode-flac <in.flac> <out.wav> [--rate <Hz>]".to_string());
+    }
+    let mut target_rate: Option<u32> = None;
+    let mut i = 2usize;
+    while i < args.len() {
+        if args[i] == "--rate" {
+            if i + 1 >= args.len() {
+                return Err("missing value for --rate".to_string());
+            }
+            let r: u32 = args[i + 1]
+                .parse()
+                .map_err(|_| format!("invalid sample rate: {}", args[i + 1]))?;
+            target_rate = Some(r);
+            i += 2;
+        } else {
+            return Err(format!("unknown option: {}", args[i]));
+        }
     }
     let flac_bytes = fs::read(&args[0]).map_err(|e| format!("read {}: {}", args[0], e))?;
     let t0 = Instant::now();
-    let pcm = decode_flac(&flac_bytes)?;
+    let (pcm, rs) = decode_audio_for_dac(&flac_bytes, target_rate)?;
     let dt = t0.elapsed().as_secs_f64();
     let wav_bytes = write_wav(&pcm)?;
     fs::write(&args[1], &wav_bytes).map_err(|e| format!("write {}: {}", args[1], e))?;
+    let rs_note = if rs.resampled {
+        format!(" [{}->{} Hz]", rs.src_sample_rate, rs.dst_sample_rate)
+    } else {
+        String::new()
+    };
     println!(
-        "FLAC decoded: {} -> {} ({} Hz, {} ch, {}-bit, {} frames, {:.3}s)",
+        "FLAC decoded{}: {} -> {} ({} Hz, {} ch, {}-bit, {} frames, {:.3}s)",
+        rs_note,
         args[0],
         args[1],
         pcm.sample_rate,
@@ -170,13 +192,7 @@ fn cmd_decode_flac(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-fn cmd_encode_mp3(args: &[String]) -> Result<(), String> {
-    if args.len() < 2 {
-        return Err(
-            "usage: encode-mp3 <in.wav> <out.mp3> [128|192|320] [--no-short-blocks] [--no-reservoir] [--no-scalefac] [--no-preserve-detail] [--no-pink-fluctuation] [--fluctuation=adaptive|fixed|white|pink-indep|pink-linked] [--no-gain-coupling] [--no-ms-stereo] [--no-deadzone-feedback] [--no-adaptive-bw] [metadata flags...]"
-                .to_string(),
-        );
-    }
+fn parse_mp3_options(args: &[String]) -> Result<(u32, Mp3EncodeConfig), String> {
     let (kbps, flag_start) = if args.len() >= 3 && !args[2].starts_with("--") {
         let k: u32 = args[2]
             .parse()
@@ -216,8 +232,6 @@ fn cmd_encode_mp3(args: &[String]) -> Result<(), String> {
         }
     }
     let metadata = parse_metadata_flags(&meta_flags)?;
-    let wav_bytes = fs::read(&args[0]).map_err(|e| format!("read {}: {}", args[0], e))?;
-    let pcm = read_wav(&wav_bytes)?;
     let cfg = Mp3EncodeConfig {
         bitrate,
         allow_ms_stereo,
@@ -231,12 +245,42 @@ fn cmd_encode_mp3(args: &[String]) -> Result<(), String> {
         allow_adaptive_bandwidth,
         metadata,
     };
+    Ok((kbps, cfg))
+}
+
+fn cmd_encode_mp3(args: &[String]) -> Result<(), String> {
+    if args.len() < 2 {
+        return Err(
+            "usage: encode-mp3 <in.wav|in.flac> <out.mp3> [128|192|320] [--no-short-blocks] [--no-reservoir] [--no-scalefac] [--no-preserve-detail] [--no-pink-fluctuation] [--fluctuation=adaptive|fixed|white|pink-indep|pink-linked] [--no-gain-coupling] [--no-ms-stereo] [--no-deadzone-feedback] [--no-adaptive-bw] [metadata flags...]"
+                .to_string(),
+        );
+    }
+    let (kbps, cfg) = parse_mp3_options(args)?;
+    let in_bytes = fs::read(&args[0]).map_err(|e| format!("read {}: {}", args[0], e))?;
     let t0 = Instant::now();
-    let (mp3_bytes, stats) = encode_mp3(&pcm, &cfg)?;
+    let (mp3_bytes, stats, rs_note) = if in_bytes.len() >= 4 && &in_bytes[0..4] == b"fLaC" {
+        let (mp3, st, rs) = transcode_flac_to_mp3(&in_bytes, &cfg)?;
+        let note = if rs.resampled {
+            format!(", resampled {}->{} Hz", rs.src_sample_rate, rs.dst_sample_rate)
+        } else {
+            String::new()
+        };
+        (mp3, st, note)
+    } else {
+        let pcm = read_wav(&in_bytes)?;
+        let (pcm_44k, rs) = resample_pcm(&pcm, 44100)?;
+        let (mp3, st) = encode_mp3(&pcm_44k, &cfg)?;
+        let note = if rs.resampled {
+            format!(", resampled {}->{} Hz", rs.src_sample_rate, rs.dst_sample_rate)
+        } else {
+            String::new()
+        };
+        (mp3, st, note)
+    };
     let dt = t0.elapsed().as_secs_f64();
     fs::write(&args[1], &mp3_bytes).map_err(|e| format!("write {}: {}", args[1], e))?;
     println!(
-        "MP3 encoded ({} kbps): {} -> {} ({} bytes, {} frames, MS={}, LR={}, short_gr={}, max_res={}B, sf_gr={}, {:.3}s)",
+        "MP3 encoded ({} kbps): {} -> {} ({} bytes, {} frames, MS={}, LR={}, short_gr={}, max_res={}B, sf_gr={}{}, {:.3}s)",
         kbps,
         args[0],
         args[1],
@@ -247,8 +291,188 @@ fn cmd_encode_mp3(args: &[String]) -> Result<(), String> {
         stats.short_granules,
         stats.max_reservoir_bytes,
         stats.scalefac_granules,
+        rs_note,
         dt
     );
+    Ok(())
+}
+
+fn transcode_single_flac_file(
+    in_path: &Path,
+    out_path: &Path,
+    kbps: u32,
+    cfg: &Mp3EncodeConfig,
+) -> Result<(), String> {
+    let flac_bytes = fs::read(in_path).map_err(|e| format!("read {}: {}", in_path.display(), e))?;
+    let t0 = Instant::now();
+    let (mp3_bytes, stats, rs) = transcode_flac_to_mp3(&flac_bytes, cfg)?;
+    let dt = t0.elapsed().as_secs_f64();
+    if let Some(parent) = out_path.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent)
+                .map_err(|e| format!("create dir {}: {}", parent.display(), e))?;
+        }
+    }
+    fs::write(out_path, &mp3_bytes)
+        .map_err(|e| format!("write {}: {}", out_path.display(), e))?;
+    let rs_note = if rs.resampled {
+        format!(" [{}->{} Hz]", rs.src_sample_rate, rs.dst_sample_rate)
+    } else {
+        format!(" [{} Hz]", rs.src_sample_rate)
+    };
+    println!(
+        "FLAC->MP3 ({} kbps){}: {} -> {} ({} bytes, {} frames, {:.3}s)",
+        kbps,
+        rs_note,
+        in_path.display(),
+        out_path.display(),
+        mp3_bytes.len(),
+        stats.frames,
+        dt
+    );
+    Ok(())
+}
+
+fn cmd_flac_to_mp3(args: &[String]) -> Result<(), String> {
+    if args.len() < 2 {
+        return Err(
+            "usage: flac-to-mp3 <in.flac|in_dir> <out.mp3|out_dir> [128|192|320] [encode-mp3 options & metadata override flags...]"
+                .to_string(),
+        );
+    }
+    let (kbps, cfg) = parse_mp3_options(args)?;
+    let in_path = Path::new(&args[0]);
+    let out_path = Path::new(&args[1]);
+    if in_path.is_dir() {
+        fs::create_dir_all(out_path)
+            .map_err(|e| format!("create dir {}: {}", out_path.display(), e))?;
+        let mut flac_files = Vec::new();
+        for entry in fs::read_dir(in_path)
+            .map_err(|e| format!("read dir {}: {}", in_path.display(), e))?
+        {
+            let entry = entry.map_err(|e| format!("dir entry error: {}", e))?;
+            let p = entry.path();
+            if p.is_file() {
+                if let Some(ext) = p.extension().and_then(|e| e.to_str()) {
+                    if ext.eq_ignore_ascii_case("flac") {
+                        flac_files.push(p);
+                    }
+                }
+            }
+        }
+        flac_files.sort();
+        if flac_files.is_empty() {
+            return Err(format!("no .flac files found in {}", in_path.display()));
+        }
+        let t_all = Instant::now();
+        for f in &flac_files {
+            let stem = f
+                .file_stem()
+                .ok_or_else(|| format!("invalid filename: {}", f.display()))?;
+            let mut dst = out_path.to_path_buf();
+            dst.push(format!("{}.mp3", stem.to_string_lossy()));
+            transcode_single_flac_file(f, &dst, kbps, &cfg)?;
+        }
+        println!(
+            "Batch FLAC->MP3 complete: {} files in {:.3}s",
+            flac_files.len(),
+            t_all.elapsed().as_secs_f64()
+        );
+        Ok(())
+    } else {
+        transcode_single_flac_file(in_path, out_path, kbps, &cfg)
+    }
+}
+
+fn cmd_stream_pcm(args: &[String]) -> Result<(), String> {
+    if args.is_empty() {
+        return Err(
+            "usage: stream-pcm <in.flac|in.mp3|in.wav> [--rate <Hz>] [--via-mp3 128|192|320] [--s24le]"
+                .to_string(),
+        );
+    }
+    let mut target_rate: Option<u32> = None;
+    let mut via_mp3_kbps: Option<u32> = None;
+    let mut out_24bit = false;
+    let mut i = 1usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--rate" => {
+                if i + 1 >= args.len() {
+                    return Err("missing value for --rate".to_string());
+                }
+                let r: u32 = args[i + 1]
+                    .parse()
+                    .map_err(|_| format!("invalid sample rate: {}", args[i + 1]))?;
+                target_rate = Some(r);
+                i += 2;
+            }
+            "--via-mp3" => {
+                if i + 1 >= args.len() {
+                    return Err("missing value for --via-mp3".to_string());
+                }
+                let k: u32 = args[i + 1]
+                    .parse()
+                    .map_err(|_| format!("invalid bitrate: {}", args[i + 1]))?;
+                via_mp3_kbps = Some(k);
+                i += 2;
+            }
+            "--s24le" => {
+                out_24bit = true;
+                i += 1;
+            }
+            _ => return Err(format!("unknown option: {}", args[i])),
+        }
+    }
+
+    let in_bytes = fs::read(&args[0]).map_err(|e| format!("read {}: {}", args[0], e))?;
+    let t0 = Instant::now();
+    let (pcm, mode_desc) = if let Some(kbps) = via_mp3_kbps {
+        let cfg = Mp3EncodeConfig {
+            bitrate: Mp3Bitrate::from_kbps(kbps)?,
+            ..Mp3EncodeConfig::default()
+        };
+        let (p, _st, _rs) = preview_via_mp3(&in_bytes, &cfg, target_rate)?;
+        (p, format!("via TRIA-MP3 {} kbps", kbps))
+    } else {
+        let (p, _rs) = decode_audio_for_dac(&in_bytes, target_rate)?;
+        (p, "direct DAC-optimized PCM".to_string())
+    };
+    let dt = t0.elapsed().as_secs_f64();
+
+    let mut out_buf = Vec::with_capacity(pcm.samples.len() * if out_24bit { 3 } else { 2 });
+    if out_24bit {
+        let shift_up = pcm.bits_per_sample == 16;
+        for &s in &pcm.samples {
+            let v = if shift_up { s << 8 } else { s }.clamp(-8388608, 8388607);
+            out_buf.push((v & 0xFF) as u8);
+            out_buf.push(((v >> 8) & 0xFF) as u8);
+            out_buf.push(((v >> 16) & 0xFF) as u8);
+        }
+    } else {
+        let shift_down = pcm.bits_per_sample == 24;
+        for &s in &pcm.samples {
+            let v = if shift_down { (s + 128) >> 8 } else { s }.clamp(-32768, 32767) as i16;
+            out_buf.extend_from_slice(&v.to_le_bytes());
+        }
+    }
+
+    eprintln!(
+        "TRIA stream-pcm ({}): {} -> stdout ({} Hz, {} ch, {}, {} frames, {:.3}s)",
+        mode_desc,
+        args[0],
+        pcm.sample_rate,
+        pcm.channels,
+        if out_24bit { "s24le" } else { "s16le" },
+        pcm.num_frames(),
+        dt
+    );
+    let stdout = io::stdout();
+    let mut handle = stdout.lock();
+    handle
+        .write_all(&out_buf)
+        .map_err(|e| format!("write stdout: {}", e))?;
+    handle.flush().map_err(|e| format!("flush stdout: {}", e))?;
     Ok(())
 }
 
@@ -670,6 +894,143 @@ fn run_self_test() -> Result<(), String> {
     println!(
         "[PASS] MP3 Short-block pre-echo check (128k): short_gr={}, pre-echo RMS {:.1} dB (Short ON) vs {:.1} dB (Long-only)",
         st_short.short_granules, db_short, db_long
+    );
+
+    // 8. Direct in-memory FLAC -> MP3 transcode (44.1 kHz tags + cover art preservation)
+    let fake_png: Vec<u8> = vec![
+        0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A,
+        0x00, 0x00, 0x00, 0x0D, b'I', b'H', b'D', b'R',
+        0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x02,
+        0x08, 0x02, 0x00, 0x00, 0x00, 0xFD, 0xD4, 0x9A, 0x73,
+    ];
+    let src_meta = AudioMetadata {
+        title: Some("TRIA Direct Transcode".to_string()),
+        artist: Some("DAI0654-TRIA".to_string()),
+        album: Some("Hi-Res Master".to_string()),
+        track: Some("01".to_string()),
+        year: Some("2026".to_string()),
+        genre: Some("Electronic".to_string()),
+        comment: Some("FLAC->MP3 direct".to_string()),
+        extra: Vec::new(),
+        cover_art: Some(CoverArt::from_bytes(fake_png.clone())),
+    };
+    let pcm_44 = make_test_pcm(44100, 2, 16, 44100);
+    let (flac_tagged, _) = encode_flac(
+        &pcm_44,
+        &FlacEncodeConfig {
+            metadata: Some(src_meta.clone()),
+            ..FlacEncodeConfig::default()
+        },
+    )?;
+    let (mp3_direct, _st_dir, rs_44) = transcode_flac_to_mp3(
+        &flac_tagged,
+        &Mp3EncodeConfig {
+            bitrate: Mp3Bitrate::Kbps192,
+            ..Mp3EncodeConfig::default()
+        },
+    )?;
+    if rs_44.resampled {
+        return Err("44.1 kHz FLAC->MP3 unexpectedly resampled".to_string());
+    }
+    let mp3_meta = read_mp3_metadata(&mp3_direct)
+        .ok_or_else(|| "FLAC->MP3 lost ID3v2.4 metadata".to_string())?;
+    if mp3_meta.title != src_meta.title || mp3_meta.artist != src_meta.artist {
+        return Err("FLAC->MP3 text tag mismatch".to_string());
+    }
+    let art = mp3_meta
+        .cover_art
+        .ok_or_else(|| "FLAC->MP3 lost cover art".to_string())?;
+    if art.data != fake_png {
+        return Err("FLAC->MP3 cover art bytes mismatch".to_string());
+    }
+    let dec_direct = decode_mp3(&mp3_direct)?;
+    let (_lag_d, _r_d, snr_d) = compare_audio_aligned(&pcm_44, &dec_direct);
+    if snr_d < 20.0 {
+        return Err(format!("FLAC->MP3 192k SNR too low: {:.2} dB", snr_d));
+    }
+    println!(
+        "[PASS] Direct FLAC->MP3 (44.1 kHz, tags+cover preserved, 192k SNR={:.2} dB)",
+        snr_d
+    );
+
+    // 9. Hi-res 192 kHz / 24-bit stereo FLAC -> 44.1 kHz MP3 transcode + anti-aliasing LPF test
+    let sr_hi = 192000u32;
+    let n_hi = sr_hi as usize; // 1.0s
+    let mut hi_samples = Vec::with_capacity(n_hi * 2);
+    for i in 0..n_hi {
+        let t = (i as f64) / (sr_hi as f64);
+        // 1 kHz audible tone (0.4) + 48 kHz ultrasonic tone (0.4) that MUST be rejected by LPF
+        let s_l = 0.4 * (2.0 * PI * 1000.0 * t).sin() + 0.4 * (2.0 * PI * 48000.0 * t).sin();
+        let s_r = 0.4 * (2.0 * PI * 1000.0 * t).sin() - 0.4 * (2.0 * PI * 48000.0 * t).sin();
+        hi_samples.push((s_l * 8388607.0).round() as i32);
+        hi_samples.push((s_r * 8388607.0).round() as i32);
+    }
+    let pcm_hi = PcmBuffer::new(sr_hi, 2, 24, hi_samples)?;
+    // Verify resampler alone rejects 48 kHz ultrasonic tone cleanly (>75 dB stopband)
+    let (pcm_rs, rs_info) = resample_pcm(&pcm_hi, 44100)?;
+    if !rs_info.resampled || pcm_rs.sample_rate != 44100 || pcm_rs.num_frames() != 44100 {
+        return Err(format!("192k->44.1k resample mismatch: {:?}", rs_info));
+    }
+    // Compare resampled signal against pure 1 kHz reference (no 48 kHz alias!)
+    let mut ref_1k = Vec::with_capacity(44100 * 2);
+    for i in 0..44100usize {
+        let t = (i as f64) / 44100.0;
+        let v = (0.4 * (2.0 * PI * 1000.0 * t).sin() * 8388607.0).round() as i32;
+        ref_1k.push(v);
+        ref_1k.push(v);
+    }
+    let mut sig_sq = 0.0f64;
+    let mut err_sq = 0.0f64;
+    for i in 2000..42000usize {
+        let r = (ref_1k[i * 2] as f64) / 8388608.0;
+        let x = (pcm_rs.samples[i * 2] as f64) / 8388608.0;
+        sig_sq += r * r;
+        err_sq += (x - r) * (x - r);
+    }
+    let rs_snr = 10.0 * (sig_sq / (err_sq + 1e-18)).log10();
+    if rs_snr < 75.0 {
+        return Err(format!("192k->44.1k LPF anti-alias SNR too low: {:.2} dB", rs_snr));
+    }
+    let (flac_hi, _) = encode_flac(&pcm_hi, &FlacEncodeConfig::default())?;
+    let (mp3_hi, _st_hi, rs_hi) = transcode_flac_to_mp3(
+        &flac_hi,
+        &Mp3EncodeConfig {
+            bitrate: Mp3Bitrate::Kbps192,
+            ..Mp3EncodeConfig::default()
+        },
+    )?;
+    if !rs_hi.resampled || rs_hi.src_sample_rate != 192000 || rs_hi.dst_sample_rate != 44100 {
+        return Err("192 kHz FLAC->MP3 resample info invalid".to_string());
+    }
+    let dec_hi = decode_mp3(&mp3_hi)?;
+    if dec_hi.sample_rate != 44100 || dec_hi.channels != 2 {
+        return Err("192 kHz FLAC->MP3 decoded format invalid".to_string());
+    }
+    println!(
+        "[PASS] Hi-Res 192 kHz / 24-bit FLAC->MP3 (LPF anti-alias SNR={:.2} dB, {} bytes MP3)",
+        rs_snr,
+        mp3_hi.len()
+    );
+
+    // 10. DAC-optimized decode (192k->48k) & in-memory FLAC -> TRIA-MP3 -> PCM preview
+    let (dac_48, rs_48) = decode_audio_for_dac(&flac_hi, Some(48000))?;
+    if !rs_48.resampled || dac_48.sample_rate != 48000 || dac_48.num_frames() != 48000 {
+        return Err(format!("DAC 192k->48k decode mismatch: {:?}", rs_48));
+    }
+    let (prev_48, _st_prev, _rs_prev) = preview_via_mp3(
+        &flac_hi,
+        &Mp3EncodeConfig {
+            bitrate: Mp3Bitrate::Kbps128,
+            ..Mp3EncodeConfig::default()
+        },
+        Some(48000),
+    )?;
+    if prev_48.sample_rate != 48000 || prev_48.channels != 2 || prev_48.num_frames() < 47000 {
+        return Err("preview_via_mp3 48k output invalid".to_string());
+    }
+    println!(
+        "[PASS] DAC 192k->48k decode & FLAC->TRIA-MP3(128k)->48k PCM preview ({} frames)",
+        prev_48.num_frames()
     );
 
     println!("=== ALL SELF-TESTS PASSED ===");

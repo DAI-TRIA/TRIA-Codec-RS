@@ -14,3 +14,8 @@ References / 参照:
 - [LAME project](https://lame.sourceforge.io/about.php)
 - [FFmpeg legal information](https://www.ffmpeg.org/legal.html)
 - [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0.html)
+
+
+0.2.5/0.2.6 and 0.2.6 CLI r1 preserve the original normative codeword and codec tables; the unanswered rights/provenance questions remain open. The resampler uses a known windowed-sinc approach; attribution is described in the updated paper. Public distribution has not been performed.
+
+0.2.5/0.2.6、および0.2.6 CLI r1でも元規定符号語・数値表は不変。上記未確認の権利来歴は解消していません。リサンプラーは既知の窓付きsincであり、更新論文に先行出典を記載。公開未実施。

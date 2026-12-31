@@ -1,0 +1,222 @@
+{
+  "binary_sha256": "acafec08bd3feb33468b51e043fb77eb388b1188449272de906d6a2d6596e8b5",
+  "fixture": "192 kHz stereo24 1s analytic mixture of 997, 7303, 48000 Hz components; no music or recordings",
+  "CLI": {
+    "--help": {
+      "exit": 1,
+      "stdout_B": 0,
+      "banner_version": "0.2.6",
+      "explicit_command_supported": false
+    },
+    "--version": {
+      "exit": 1,
+      "stdout_B": 0,
+      "banner_version": "0.2.6",
+      "explicit_command_supported": false
+    },
+    "rate0": {
+      "exit": 1,
+      "stdout_B": 0
+    },
+    "bad_bitrate": {
+      "exit": 1,
+      "stdout_B": 0
+    },
+    "unknown": {
+      "exit": 1,
+      "stdout_B": 0
+    }
+  },
+  "FLAC": {
+    "WAV_B": 1152044,
+    "PCM_B": 1152000,
+    "FLAC_B": 741361,
+    "encode_wall_s": 0.10746,
+    "decode_wall_s": 0.044609,
+    "PCM_sha256": "9044f6c502dc39382f8d463c1b260dfa07317296478505d88042566f31790ba1",
+    "self_exact": true,
+    "TRIA_to_FFmpeg_exact": true,
+    "FFmpeg_to_TRIA_exact": true,
+    "vendor": "TRIA-Codec-RS 0.1.7",
+    "metadata": {
+      "codec": "flac",
+      "fs": 192000,
+      "channels": 2,
+      "bits_raw": "24",
+      "bit_rate": null,
+      "duration": "1.000000",
+      "tags": {
+        "title": "TRIA mathematics",
+        "artist": "test artist",
+        "album": "probe album",
+        "track": "1",
+        "genre": "test",
+        "comment": "synthetic only"
+      },
+      "cover_codec": [
+        "png"
+      ]
+    }
+  },
+  "transcode": {
+    "direct_file": {
+      "bytes": 25306,
+      "cover_exact": true,
+      "metadata": {
+        "codec": "mp3",
+        "fs": 44100,
+        "channels": 2,
+        "bits_raw": null,
+        "bit_rate": "192000",
+        "duration": "1.044878",
+        "tags": {
+          "title": "TRIA mathematics",
+          "artist": "test artist",
+          "album": "probe album",
+          "track": "1",
+          "genre": "test",
+          "comment": "synthetic only"
+        },
+        "cover_codec": [
+          "png"
+        ]
+      },
+      "wall_s": 0.529169,
+      "auto_detect_encoding_bytes_equal": true
+    },
+    "override": {
+      "bytes": 25298,
+      "cover_exact": true,
+      "metadata": {
+        "codec": "mp3",
+        "fs": 44100,
+        "channels": 2,
+        "bits_raw": null,
+        "bit_rate": "192000",
+        "duration": "1.044878",
+        "tags": {
+          "title": "override",
+          "artist": "test artist",
+          "album": "probe album",
+          "track": "1",
+          "genre": "test",
+          "comment": "synthetic only"
+        },
+        "cover_codec": [
+          "png"
+        ]
+      }
+    },
+    "batch": [
+      {
+        "file": "B.mp3",
+        "bytes": 16947,
+        "cover_exact": true,
+        "metadata": {
+          "codec": "mp3",
+          "fs": 44100,
+          "channels": 2,
+          "bits_raw": null,
+          "bit_rate": "128000",
+          "duration": "1.044878",
+          "tags": {
+            "title": "TRIA mathematics",
+            "artist": "test artist",
+            "album": "probe album",
+            "track": "1",
+            "genre": "test",
+            "comment": "synthetic only"
+          },
+          "cover_codec": [
+            "png"
+          ]
+        }
+      },
+      {
+        "file": "a.mp3",
+        "bytes": 16947,
+        "cover_exact": true,
+        "metadata": {
+          "codec": "mp3",
+          "fs": 44100,
+          "channels": 2,
+          "bits_raw": null,
+          "bit_rate": "128000",
+          "duration": "1.044878",
+          "tags": {
+            "title": "TRIA mathematics",
+            "artist": "test artist",
+            "album": "probe album",
+            "track": "1",
+            "genre": "test",
+            "comment": "synthetic only"
+          },
+          "cover_codec": [
+            "png"
+          ]
+        }
+      }
+    ]
+  },
+  "stream": {
+    "native24": {
+      "rate": 192000,
+      "channels": 2,
+      "bits": 24,
+      "frames": 192000,
+      "bytes": 1152000,
+      "duration_s": 1.0,
+      "wall_s": 0.029407,
+      "sha256": "9044f6c502dc39382f8d463c1b260dfa07317296478505d88042566f31790ba1",
+      "FFmpeg_raw_pipe_exact": true
+    },
+    "direct48k24": {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "frames": 48000,
+      "bytes": 288000,
+      "duration_s": 1.0,
+      "wall_s": 0.087205,
+      "sha256": "d710d3de50c8cb32b9da0c3e67e9aa0e0ebcdebef906ed5675775f9bcdc3ff6d",
+      "FFmpeg_raw_pipe_exact": true,
+      "decode_flac_WAV_equal": true
+    },
+    "direct48k16": {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "frames": 48000,
+      "bytes": 192000,
+      "duration_s": 1.0,
+      "wall_s": 0.082682,
+      "sha256": "b6fd5b4982b350a6bfb9738929ce6c929045403a9fc13df4daf433588f711388",
+      "FFmpeg_raw_pipe_exact": true,
+      "24_to_16_round_clip_match": true
+    },
+    "via128_48k16": {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "frames": 50155,
+      "bytes": 200620,
+      "duration_s": 1.044895833,
+      "wall_s": 0.351134,
+      "sha256": "914e937d76ccf2a9a2513a6692926d2d6b0f8a9ab17a6df4f1a71ad7b61a2982",
+      "FFmpeg_raw_pipe_exact": true,
+      "equals_direct_MP3_then_stream": true
+    },
+    "via128_48k24": {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "frames": 50155,
+      "bytes": 300930,
+      "duration_s": 1.044895833,
+      "wall_s": 0.35302,
+      "sha256": "c9a48b57790673f8f84ca7f83e66ac6e31e71134622783c8b231c6b35d0c003e",
+      "FFmpeg_raw_pipe_exact": true,
+      "widened16_exact": true
+    }
+  }
+}

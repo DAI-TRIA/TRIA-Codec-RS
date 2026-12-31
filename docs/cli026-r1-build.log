@@ -1,0 +1,50 @@
+rustc 1.63.0 (4b91a6ea7 2022-08-08)
+binary: rustc
+commit-hash: 4b91a6ea7258a947e59c6522cd5898e7c0a6a88f
+commit-date: 2022-08-08
+host: x86_64-unknown-linux-gnu
+release: 1.63.0
+LLVM version: 14.0.5
+cargo 1.63.0 (fd9c4297c 2022-07-01)
+   Compiling tria_codec v0.2.6 (<source>)
+    Finished release [optimized] target(s) in 12.13s
+682376 bytes
+tria_codec: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=bc3a3d8f245a08fee2409fb9bde9b77d54d66e81, for GNU/Linux 3.2.0, stripped
+	linux-vdso.so.1
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6
+	/lib64/ld-linux-x86-64.so.2
+ddae57741753082ea2edd3dd9f0475dddd0e63c3ac4f02176fd02540e215c710  tria_codec
+TRIA Toolbox Codec (tria_codec 0.2.6 CLI r1, Apache-2.0)
+Usage:
+tria_codec --help | --version
+tria_codec self-test
+tria_codec bench
+tria_codec encode-flac <in.wav> <out.flac> [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]
+tria_codec decode-flac <in.flac> <out.wav> [--rate <Hz>]
+tria_codec encode-mp3  <in.wav|in.flac> <out.mp3> [128|192|320] [--no-short-blocks] [--no-reservoir] [--no-scalefac] [--no-preserve-detail] [--no-pink-fluctuation] [--fluctuation=adaptive|fixed|white|pink-indep|pink-linked] [--no-gain-coupling] [--no-ms-stereo] [--no-deadzone-feedback] [--no-adaptive-bw] [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]
+tria_codec flac-to-mp3 <in.flac|in_dir> <out.mp3|out_dir> [128|192|320] [encode-mp3 options & metadata override flags...]
+tria_codec stream-pcm  <in.flac|in.mp3|in.wav> [--rate <Hz>] [--via-mp3 128|192|320] [--s24le]
+tria_codec decode-mp3  <in.mp3> <out.wav>
+tria_codec read-tags   <in.mp3|in.flac> [--extract-cover <out.img>]
+tria_codec 0.2.6 (CLI r1)
+=== TRIA Codec Self-Test ===
+[PASS] N6 ternary EDMC gates + Multi-Beat Balanced Ternary (Beat2 9-state, Beat3 27-state)
+[PASS] CRC-8 / CRC-16 / RFC 1321 MD5
+[PASS] All 16 MP3 Huffman base tables + Count1 A (Kraft sum == 1.0, prefix-free)
+[PASS] FLAC 16-bit 1ch bit-exact + Vorbis Comment (88200 -> 35712 bytes, 40.5%, N6 pred=10/1/0)
+[PASS] FLAC 16-bit 2ch bit-exact + Vorbis Comment (176400 -> 70503 bytes, 40.0%, N6 pred=21/1/0)
+[PASS] FLAC 24-bit 1ch bit-exact + Vorbis Comment (132300 -> 82630 bytes, 62.5%, N6 pred=7/4/0)
+[PASS] FLAC 24-bit 2ch bit-exact + Vorbis Comment (264600 -> 177386 bytes, 67.0%, N6 pred=14/8/0)
+[PASS] MP3 128 kbps 1ch + ID3v2.4 (17007 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=78.55 dB)
+[PASS] MP3 192 kbps 1ch + ID3v2.4 (25366 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=78.57 dB)
+[PASS] MP3 320 kbps 1ch + ID3v2.4 (42084 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=78.57 dB)
+[PASS] MP3 128 kbps 2ch + ID3v2.4 (17007 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=63.04 dB)
+[PASS] MP3 192 kbps 2ch + ID3v2.4 (25366 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=71.34 dB)
+[PASS] MP3 320 kbps 2ch + ID3v2.4 (42084 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=72.33 dB)
+[PASS] MP3 Short-block pre-echo check (128k): short_gr=1, pre-echo RMS -61.2 dB (Short ON) vs -36.3 dB (Long-only)
+[PASS] Direct FLAC->MP3 (44.1 kHz, tags+cover preserved, 192k SNR=71.34 dB)
+[PASS] Hi-Res 192 kHz / 24-bit FLAC->MP3 (LPF anti-alias SNR=103.97 dB, 25077 bytes MP3)
+[PASS] DAC 192k->48k decode & FLAC->TRIA-MP3(128k)->48k PCM preview (50155 frames)
+=== ALL SELF-TESTS PASSED ===

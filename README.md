@@ -4,20 +4,27 @@
 
 ## English
 
-TRIA-Codec-RS is an independent Rust implementation of FLAC and MPEG-1 Layer III (MP3) encoding and decoding. The same standard-compatible file formats are retained, while some internal encoding choices use TRIA's three-value controls: decrease, hold, or increase. The project began as part of research into an audio toolbox for Android; this implementation is not an Android release, and its design is not inherently restricted to a particular CPU or device. This repository separates the codec from the wider TRIA system. The current build is **0.2.4 (CLI r1)**, a narrow version-display and command-line correction to the original 0.2.4.
+TRIA-Codec-RS is an independent Rust implementation of FLAC and MPEG-1 Layer III (MP3) encoding and decoding. The same standard-compatible file formats are retained, while some internal encoding choices use TRIA's three-value controls: decrease, hold, or increase. The project began as part of research into an audio toolbox for Android; this implementation is not an Android release, and its design is not inherently restricted to a particular CPU or device. This repository separates the codec from the wider TRIA system. The current build is **0.2.6 (CLI r1)**, adding only the version-display and command-line corrections to the upstream 0.2.6; it retains the new direct conversion and PCM-output functions.
 
 ### What is here
 
-- The complete CLI r1 Cargo release executable compiled independently on x86-64 GNU/Linux is **625,032 bytes (610.38 KiB)**. It includes both codecs, both directions, tagging, and CLI functions. External Rust crates: zero; it still depends on Linux system shared libraries.
-- Independent minimum-purpose measurement wrappers were **444,808 B for MP3 encoding** and **379,272 B for FLAC encoding**. These are research size measurements, not separately distributed executables. The MP3 and FLAC encoder implementation source files are 85,541 B and 25,794 B respectively, excluding shared code.
-- After independent recompilation, 24/24 FLAC cross-decode directions restored PCM exactly (32/44.1/48 kHz, 16/24-bit, mono/stereo); 36/36 MP3 cross-decode directions ran successfully (three sample rates, 128/192/320 kbps CBR, mono/stereo). These are finite nonmusical signal tests, not complete format certification.
-- **High-resolution FLAC verification (CLI r1):** 44.1/48/88.2/96/176.4/192 kHz, 16/24-bit mono/stereo, 24 conditions × three independent PCM comparisons = 72/72 exact. Native 20-bit FLAC and 20-bit/WAVE_FORMAT_EXTENSIBLE input are unsupported; 20 significant bits inside ordinary 24-bit PCM remain 24-bit storage. [High-resolution validation](docs/CLI-R1-VALIDATION.md#high-resolution-flac-extension-check--ハイレゾ対応範囲の実証追補).
+- The complete CLI r1 Cargo release executable compiled independently on x86-64 GNU/Linux is **682,376 bytes (666.38 KiB)**, +57,344 B versus the historical 0.2.4 build. It includes both codecs, both directions, tagging, sample-rate conversion, direct FLAC-to-MP3 conversion, and raw PCM output. External Rust crates: zero; it still depends on Linux system shared libraries.
+- Historical 0.2.4 independent minimum-purpose measurement wrappers were **444,808 B for MP3 encoding** and **379,272 B for FLAC encoding**. These are research size measurements, not separately distributed executables. The MP3 and FLAC encoder implementation source files are 85,541 B and 25,794 B respectively, excluding shared code.
+- Historical 0.2.4 independent recompilation: 24/24 FLAC cross-decode directions restored PCM exactly (32/44.1/48 kHz, 16/24-bit, mono/stereo); 36/36 MP3 cross-decode directions ran successfully (three sample rates, 128/192/320 kbps CBR, mono/stereo). These are finite nonmusical signal tests, not complete format certification.
+- **Historical 0.2.4 CLI r1 high-resolution FLAC verification:** 44.1/48/88.2/96/176.4/192 kHz, 16/24-bit mono/stereo, 24 conditions × three independent PCM comparisons = 72/72 exact. Native 20-bit FLAC and 20-bit/WAVE_FORMAT_EXTENSIBLE input are unsupported; 20 significant bits inside ordinary 24-bit PCM remain 24-bit storage. [High-resolution validation](docs/CLI-R1-VALIDATION.md#high-resolution-flac-extension-check--ハイレゾ対応範囲の実証追補).
 
 The MP3 encoder uses a revised polyphase filter window, transient block selection, adaptive stereo, multi-digit ternary bit allocation, and feedback around quantization. This is an implementation of ordinary MP3 files, not a new file format. The FLAC path preserves exact PCM in the tested cases; MP3 is lossy.
 
-### Comparison and limitations
+### Latest changes and tested limits
 
-In a new independent comparison against FFmpeg's default libmp3lame with the same decoder and two artificial one-second signals, TRIA had higher waveform SNR in **5 of 6** nominal-rate comparisons. The negative result matters: on the 320 kbps fixed-tone input, LAME scored 77.19 dB against TRIA's 49.17 dB. Delay was aligned, but gain was not normalized; nominal rates are matched, actual file lengths differ. This is not a general perceptual ranking. Historical one-listener A/B trials were mixed, and rigorous double-blind ABX is still pending. VBR/ABR encoding, MPEG-2/2.5 and various other optional MP3/FLAC modes are not implemented. The CLI currently buffers whole audio data, so executable size is not a working-memory limit.
+- 0.2.5/0.2.6 add direct FLAC-to-MP3 conversion (including immediate-folder batch conversion and supported metadata/cover), sample-rate conversion with a band-limited sinc, and headerless s16le/s24le PCM output. 0.2.6 CLI r1 corrects help/version and FLAC vendor metadata only, with no numerical audio-path changes.
+- Newly retested 192 kHz stereo24, one-second artificial PCM: WAV 1,152,044 B, tagged FLAC 741,361 B; native FLAC PCM exact in all three internal/external directions. Untagged FLAC old/new entire file identical, tagged FLAC differs only in vendor, MP3 old/new byte-identical at 128/192/320 kbps. Five raw formats also matched between builds and traversed FFmpeg exactly. Downsampling or MP3 transcoding does not preserve original PCM.
+- Direct 48 kHz gives 48,000 frames (24-bit 288,000 B / 16-bit 192,000 B). MP3 preview gives 50,155 frames (1.0449 s, gapless not implemented); its 24-bit output is expanded 16-bit, not restored high-resolution PCM. Native 20-bit input is unsupported. Physical DAC/Android not tested.
+- The reported 103.97 dB uses a specific 192 kHz 1 kHz+48 kHz synthetic signal and pure 1 kHz reference after conversion to 44.1 kHz; it is neither full stopband rejection nor MP3 quality. The CLI uses whole-file buffers: independent **upstream 0.2.6** sampled memory lower bounds about 8 MiB at 1 second and 33 MiB at 5 seconds; first byte at about 0.525 s direct / 2.396 s via MP3 (5 s input). It is not bounded-memory or incremental low-latency streaming. [New validation and limits](docs/CLI-026-R1-VALIDATION.md).
+
+### Historical comparison and limitations
+
+In the independently measured 0.2.4 comparison against FFmpeg's default libmp3lame with the same decoder and two artificial one-second signals, TRIA had higher waveform SNR in **5 of 6** nominal-rate comparisons. The negative result matters: on the 320 kbps fixed-tone input, LAME scored 77.19 dB against TRIA's 49.17 dB. Delay was aligned, but gain was not normalized; nominal rates are matched, actual file lengths differ. This is not a general perceptual ranking. Historical one-listener A/B trials were mixed, and rigorous double-blind ABX is still pending. VBR/ABR encoding, MPEG-2/2.5 and various other optional MP3/FLAC modes are not implemented. The CLI currently buffers whole audio data, so executable size is not a working-memory limit.
 
 ![Measured binary and source sizes](docs/figures/size.png)
 
@@ -34,9 +41,16 @@ cargo build --release --offline --locked
 ./target/release/tria_codec decode-flac output.flac restored.wav
 ./target/release/tria_codec encode-mp3 input.wav output.mp3 192
 ./target/release/tria_codec decode-mp3 output.mp3 decoded.wav
+./target/release/tria_codec flac-to-mp3 input.flac converted.mp3 192
+./target/release/tria_codec flac-to-mp3 input_folder new_output_folder 128
+./target/release/tria_codec decode-flac input.flac output48.wav --rate 48000
+./target/release/tria_codec stream-pcm input.flac --rate 48000 --s24le > audio48.raw
+./target/release/tria_codec stream-pcm input.flac --via-mp3 128 --rate 48000 > preview.raw
+# If the source is stereo (external player, not part of the codec):
+ffplay -f s24le -ar 48000 -ac 2 audio48.raw
 ```
 
-For the prebuilt executable, replace `./target/release/tria_codec` with `./bin/tria_codec`. The binary is an x86-64 ELF PIE, dynamically linked to `libc.so.6`, `libm.so.6`, `libgcc_s.so.1` and the GNU/Linux dynamic loader. It is not a Windows or Android executable. **Use a new output filename each time:** the upstream CLI can overwrite existing files. The original 0.2.4 had a stale `0.1.7` banner and FLAC vendor string; **CLI r1 fixes both**. `--help` and `--version` now print to stdout and exit 0; Cargo remains 0.2.4. Retesting found the same executable size, exact FLAC audio, identical MP3 output bytes for the tested old/new cases, and only the intended vendor change for tagged FLAC. `verify_codec.sh` additionally uses FFmpeg and Python for external validation, not codec execution.
+For the prebuilt executable, replace `./target/release/tria_codec` with `./bin/tria_codec`. The binary is an x86-64 ELF PIE, dynamically linked to `libc.so.6`, `libm.so.6`, `libgcc_s.so.1` and the GNU/Linux dynamic loader. It is not a Windows or Android executable. **Use a new output filename each time:** the upstream CLI can overwrite existing files. Folder conversion is nonrecursive and not transactionally all-or-nothing; same output names may collide. Specify the exact channels/rate/sample format for the headerless PCM receiver. The upstream 0.2.6 lacked working standalone `--help` and `--version`, and used an old FLAC vendor string. CLI r1 corrects these; Cargo remains 0.2.6. Both flags print to stdout and exit 0. Tested audio data remain identical to the original 0.2.6 build. `verify_codec.sh` additionally uses FFmpeg and Python for external validation, not codec execution.
 
 ### Research documents
 
@@ -46,24 +60,31 @@ For the prebuilt executable, replace `./target/release/tria_codec` with `./bin/t
 
 ## 日本語
 
-TRIA-Codec-RSはFLAC（可逆）とMPEG-1 Layer IIIのMP3（非可逆）をエンコード・デコードするRust製の独立コーデックです。既存の標準ファイル形式は変えず、内部の一部判断へTRIAの三値制御「減らす・保持・増やす」を用います。当初はAndroidで使う音響ツールボックスの研究から始まりましたが、現時点の同梱物はLinux向けです。将来の設計は特定端末・CPU・規模に限定していません。本リポジトリはTRIA本体と分離したコーデックの配布候補です。現在は **0.2.4 (CLI r1)**、元0.2.4の表示・CLIだけを修正した版です。
+TRIA-Codec-RSはFLAC（可逆）とMPEG-1 Layer IIIのMP3（非可逆）をエンコード・デコードするRust製の独立コーデックです。既存の標準ファイル形式は変えず、内部の一部判断へTRIAの三値制御「減らす・保持・増やす」を用います。当初はAndroidで使う音響ツールボックスの研究から始まりましたが、現時点の同梱物はLinux向けです。将来の設計は特定端末・CPU・規模に限定していません。本リポジトリはTRIA本体と分離したコーデックの配布候補です。現在は **0.2.6 (CLI r1)**、新機能を保持したまま元0.2.6の表示・CLIだけを修正した版です。
 
 ### 実装・大きさ
 
-- x86-64 GNU/Linuxで独立ビルドしたCLI r1のCargo release統合実行ファイルは **625,032 B（610.38 KiB）**。両形式のエンコード／デコード、タグ、CLI等を含みます。外部Rustクレート0ですが、Linux共有ライブラリには依存します。
-- 単用途容量測定用フロントエンドは **MP3エンコード444,808 B、FLACエンコード379,272 B**。これらは研究上の測定用で、個別配布実行ファイルではありません。MP3／FLACエンコーダーの実装ファイル実長は85,541 B／25,794 B、共通コード等は別です。
-- 独立再ビルドでFLACは32/44.1/48 kHz、16/24-bit、mono/stereoの24/24交差経路でPCM完全一致。MP3は3サンプルレート、CBR128/192/320 kbps、mono/stereoの36/36交差経路の復号成功。非楽曲の人工信号での限定試験で、完全規格認証ではありません。
-- **ハイレゾFLAC実証（CLI r1）:** 44.1/48/88.2/96/176.4/192 kHz、16/24-bit、mono/stereoの24条件で3方向の元PCM比較72/72完全一致。20bitネイティブFLAC・20bit宣言WAV/WAVE_FORMAT_EXTENSIBLEは非対応。20有効bitを通常24bit PCMに格納する場合は24bit形式として完全可逆です。[高サンプルレート検証](docs/CLI-R1-VALIDATION.md#high-resolution-flac-extension-check--ハイレゾ対応範囲の実証追補)。
+- x86-64 GNU/Linuxで独立ビルドしたCLI r1のCargo release統合実行ファイルは **682,376 B（666.38 KiB）**、旧0.2.4から57,344 B増。両形式のエンコード／デコード、タグ、リサンプル、直接変換、RAW出力を含みます。外部Rustクレート0ですが、Linux共有ライブラリには依存します。
+- 旧0.2.4の単用途容量測定用フロントエンドは **MP3エンコード444,808 B、FLACエンコード379,272 B**。これらは研究上の測定用で、個別配布実行ファイルではありません。MP3／FLACエンコーダーの実装ファイル実長は85,541 B／25,794 B、共通コード等は別です。
+- 旧0.2.4独立再ビルドではFLACは32/44.1/48 kHz、16/24-bit、mono/stereoの24/24交差経路でPCM完全一致。MP3は3サンプルレート、CBR128/192/320 kbps、mono/stereoの36/36交差経路の復号成功。非楽曲の人工信号での限定試験で、完全規格認証ではありません。
+- **旧0.2.4 CLI r1のハイレゾFLAC実証:** 44.1/48/88.2/96/176.4/192 kHz、16/24-bit、mono/stereoの24条件で3方向の元PCM比較72/72完全一致。20bitネイティブFLAC・20bit宣言WAV/WAVE_FORMAT_EXTENSIBLEは非対応。20有効bitを通常24bit PCMに格納する場合は24bit形式として完全可逆です。[高サンプルレート検証](docs/CLI-R1-VALIDATION.md#high-resolution-flac-extension-check--ハイレゾ対応範囲の実証追補)。
 
 MP3では改訂したポリフェーズ窓、過渡音ブロック切替、ステレオ適応、多桁三値ビット配分、量子化の閉路制御などを用います。特殊な再生規格を求めず、標準ファイル形式に出力する試みです。FLACは試験条件でPCM完全一致、MP3は非可逆です。
 
-### 比較結果と限界
+### 新機能と今回の実測
 
-新規人工1秒信号2種・同一FFmpeg復号器・既定libmp3lameとの公称ビットレート比較で、波形SNRは **6条件中5条件でTRIAが高い**結果でした。ただし320 kbps固定複合音ではLAME 77.19 dB、TRIA 49.17 dBと大きく劣りました。遅延同期・ゲイン無補正で、実出力バイト数も異なります。音質全体が優れるとは限りません。過去の単一聴取者A/Bの選好は分かれており、厳密な二重盲検ABXは未実施。VBR/ABRエンコード、MPEG-2/2.5等、一部仕様は未対応。現在のCLIは音声全体を保持するため、実行ファイルの小ささが作業RAM上限になるわけではありません。
+- 0.2.5/0.2.6ではFLACからMP3への直接変換・フォルダ直下の一括変換・対応タグ/cover引継ぎ、帯域制限sincのリサンプル、s16le/s24leのヘッダなしPCM標準出力が加わりました。r1ではhelp/version・FLAC vendorのみ訂正し、数値演算は未変更。
+- 人工192kHz/24bit stereo 1秒、WAV1,152,044B→タグ付きFLAC741,361B。FLAC自前・FFmpegとの3方向の元PCM完全一致。タグなしFLACは旧新全バイト同一、タグ付きはvendorだけ差、128/192/320kのMP3旧新全バイト同一。RAW5条件も旧新一致し、FFmpegへ正しく渡せました。リサンプルとMP3は原音可逆ではありません。
+- 48kHz直接出力48,000frame（24bit 288,000B／16bit 192,000B）。MP3経由で50,155frame（1.0449秒、gapless未対応）、その24bit出力は16bit拡張で真24bit復元ではありません。native20bitとWAV extensible未対応、物理DAC・Android未検証。
+- 103.97dBは192kHzの1kHz+48kHz診断信号を44.1kHzへ変換し純1kHz参照と比較した限定値。全阻止帯域保証・MP3品質とは別。**旧0.2.6の独立観測**で1秒約8MiB、5秒約33MiB（観測下限）、5秒入力の先頭出力約0.525秒（直接）／2.396秒（MP3経由）。全ファイル保持後のPCMパイプ出力で、固定RAMや逐次低遅延ストリーミングは未実現。[今回の詳細と制約](docs/CLI-026-R1-VALIDATION.md)。
+
+### 旧版比較結果と限界
+
+旧0.2.4で人工1秒信号2種・同一FFmpeg復号器・既定libmp3lameとの公称ビットレート比較で、波形SNRは **6条件中5条件でTRIAが高い**結果でした。ただし320 kbps固定複合音ではLAME 77.19 dB、TRIA 49.17 dBと大きく劣りました。遅延同期・ゲイン無補正で、実出力バイト数も異なります。音質全体が優れるとは限りません。過去の単一聴取者A/Bの選好は分かれており、厳密な二重盲検ABXは未実施。VBR/ABRエンコード、MPEG-2/2.5等、一部仕様は未対応。現在のCLIは音声全体を保持するため、実行ファイルの小ささが作業RAM上限になるわけではありません。
 
 ### 使うには
 
-上記のコマンドでソースからビルド、動作確認、エンコード・デコードができます。対応Linux向けの同梱実行ファイルは `./bin/tria_codec`（x86-64 ELF、GNU/Linux動的ライブラリ依存）です。**既存ファイルを上書きする可能性があるため、必ず新しい出力ファイル名を指定してください。** 元0.2.4の使用法表示とFLAC vendorに残っていた旧版 `0.1.7` は **CLI r1で修正済み**。 `--help` と `--version` は標準出力へ表示し正常終了します。Cargoは0.2.4のままです。再検証では従来と実行サイズ同一、対象FLACの音声完全一致、MP3符号化結果の旧新全バイト一致、タグ付きFLACのvendorのみ変更を確認しています。 `verify_codec.sh` はFFmpeg/Pythonを独立照合に使います。実際の符号化・復号に外部FFmpegは不要です。
+上記のコマンドでソースからビルド、動作確認、エンコード・デコードができます。対応Linux向けの同梱実行ファイルは `./bin/tria_codec`（x86-64 ELF、GNU/Linux動的ライブラリ依存）です。**既存ファイルを上書きする可能性があるため、必ず新しい出力ファイル名を指定してください。** フォルダ直下のみ変換し、一括処理の途中で失敗しても既出力が残る場合や同名が衝突する可能性があります。RAW再生側はrate/channel/sample formatを明示。元0.2.6の未対応だった `--help`/`--version` と旧版vendorは **CLI r1で修正済み**。いずれも標準出力で正常終了、Cargoは0.2.6のまま。対象音声データは元0.2.6と完全一致です。 `verify_codec.sh` はFFmpeg/Pythonを独立照合に使います。実際の符号化・復号に外部FFmpegは不要です。
 
 ### 研究資料
 
@@ -71,7 +92,9 @@ MP3では改訂したポリフェーズ窓、過渡音ブロック切替、ス�
 - [正式論文（日本語PDF）](docs/PAPER-JA.pdf) · [Markdown](docs/PAPER-JA.md)
 - [証拠と方法](docs/EVIDENCE.md) · [独立ビルド容量](docs/independent-build-sizes.csv) · [新規比較測定値](docs/independent-quality-results.csv) · [図表の由来](docs/FIGURES.md)
 
-**Maintenance addendum / 修正追補:** [CLI r1 validation and regression results](docs/CLI-R1-VALIDATION.md). The revised research papers and illustrated introductions retain the original v0.2.4 measurements as a historical record and separately document the CLI-r1 maintenance regression and newly measured high-resolution FLAC scope; they do not reclassify earlier quality results as new tests. 改訂論文・図解版は元v0.2.4の測定を歴史的記録として保持し、CLI r1保守回帰と新たなハイレゾFLAC実測範囲を別区分で追補しています。過去の音質比較を新規実測には読み替えていません。
+[Historical 0.2.4 CLI r1 linked PDFs / 旧版のリンク付きPDF](docs/archive/0.2.4-r1/README.md).
+
+**Maintenance addenda / 修正追補:** [0.2.6 CLI r1 build, regression and operating limits](docs/CLI-026-R1-VALIDATION.md) · [0.2.6 updated research evidence / 最新研究根拠](docs/026-VALIDATION.md) · [0.2.4 CLI r1 historical validation](docs/CLI-R1-VALIDATION.md). The historical 0.2.4 comparison measurements are preserved and explicitly versioned; the 0.2.6 retest is not a new perceptual study. 旧0.2.4の測定結果を版付きで区別し、今回0.2.6の回帰検証を追補に記録しました。
 
 ## Development / 開発について
 

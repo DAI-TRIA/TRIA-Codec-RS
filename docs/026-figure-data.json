@@ -1,0 +1,8 @@
+{
+ "build_sizes_B":{"0.2.4_and_r1":{"cargo":625032,"plain":661896},"0.2.6_upstream":{"cargo":682376,"plain":727432},"0.2.6_cli_r1":{"cargo":682376,"plain":727432}},
+ "scope":"Independently compiled unified x86-64 Linux ELF executables; not encoder-only or process RAM. Old 0.2.6 memory observations; not remeasurement on r1.",
+ "memory":{"units":"KiB, observed post-exec VmHWM lower bound","direct_1s":[8056,8124],"via_mp3_1s":[7996,8060],"direct_5s":33900,"via_mp3_5s":33352},
+ "timings_s":{"1s_direct":{"first":0.11156588399995826,"total":0.11255430799997157},"1s_mp3":{"first":0.4798389180000413,"total":0.48025395200005505},"5s_direct":{"first":0.5249426479999784,"total":0.5298235989999966},"5s_mp3":{"first":2.3958789950000323,"total":2.3985948239999857}},
+ "trial_counts":{"1s":3,"5s":1},
+ "diagram":{"source":"FLAC full file","processing":"decode whole PCM; resample as required","routes":["MP3 file with tags/cover","native/resampled PCM stdout","encode MP3; decode MP3; resample PCM stdout"],"limitation":"whole buffers, no physical device tested"}
+}

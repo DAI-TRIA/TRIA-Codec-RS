@@ -35,7 +35,7 @@ pub fn encode(pcm: &PcmBuffer, cfg: &FlacEncodeConfig) -> Result<(Vec<u8>, FlacE
         .metadata
         .as_ref()
         .filter(|m| !m.has_no_text_tags())
-        .map(|m| encode_vorbis_comment(m, "TRIA-Codec-RS 0.2.4"));
+        .map(|m| encode_vorbis_comment(m, "TRIA-Codec-RS 0.2.6"));
     let pic_payload = cfg
         .metadata
         .as_ref()

@@ -1,0 +1,110 @@
+{
+  "binary": "tria_codec-026-independent",
+  "results": [
+    {
+      "audio_s": 1,
+      "input_flac_B": 829724,
+      "mode": "direct",
+      "rep": 0,
+      "stdout_B": 288000,
+      "first_byte_wall_s": 0.11725670499998841,
+      "total_wall_s": 0.11857125399995994,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 35168,
+      "observed_post_exec_VmHWM_KiB": 8124,
+      "observed_post_exec_VmRSS_KiB": 8076,
+      "proc_samples": 48
+    },
+    {
+      "audio_s": 1,
+      "input_flac_B": 829724,
+      "mode": "direct",
+      "rep": 1,
+      "stdout_B": 288000,
+      "first_byte_wall_s": 0.11156588399995826,
+      "total_wall_s": 0.11255430799997157,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 35168,
+      "observed_post_exec_VmHWM_KiB": 8056,
+      "observed_post_exec_VmRSS_KiB": 8056,
+      "proc_samples": 50
+    },
+    {
+      "audio_s": 1,
+      "input_flac_B": 829724,
+      "mode": "direct",
+      "rep": 2,
+      "stdout_B": 288000,
+      "first_byte_wall_s": 0.09368596900003467,
+      "total_wall_s": 0.09428739200001246,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 35168,
+      "observed_post_exec_VmHWM_KiB": 8124,
+      "observed_post_exec_VmRSS_KiB": 7888,
+      "proc_samples": 40
+    },
+    {
+      "audio_s": 1,
+      "input_flac_B": 829724,
+      "mode": "via_mp3",
+      "rep": 0,
+      "stdout_B": 200620,
+      "first_byte_wall_s": 0.4227396979999867,
+      "total_wall_s": 0.42358452199999874,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 35168,
+      "observed_post_exec_VmHWM_KiB": 7996,
+      "observed_post_exec_VmRSS_KiB": 7824,
+      "proc_samples": 191
+    },
+    {
+      "audio_s": 1,
+      "input_flac_B": 829724,
+      "mode": "via_mp3",
+      "rep": 1,
+      "stdout_B": 200620,
+      "first_byte_wall_s": 0.4823109989999921,
+      "total_wall_s": 0.48307692999998153,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 35168,
+      "observed_post_exec_VmHWM_KiB": 8060,
+      "observed_post_exec_VmRSS_KiB": 7828,
+      "proc_samples": 215
+    },
+    {
+      "audio_s": 1,
+      "input_flac_B": 829724,
+      "mode": "via_mp3",
+      "rep": 2,
+      "stdout_B": 200620,
+      "first_byte_wall_s": 0.4798389180000413,
+      "total_wall_s": 0.48025395200005505,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 35168,
+      "observed_post_exec_VmHWM_KiB": 7996,
+      "observed_post_exec_VmRSS_KiB": 7892,
+      "proc_samples": 215
+    },
+    {
+      "audio_s": 5,
+      "input_flac_B": 4173246,
+      "mode": "direct",
+      "rep": 0,
+      "stdout_B": 1440000,
+      "first_byte_wall_s": 0.5249426479999784,
+      "total_wall_s": 0.5298235989999966,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 93696,
+      "observed_post_exec_VmHWM_KiB": 33900,
+      "observed_post_exec_VmRSS_KiB": 33900,
+      "proc_samples": 235
+    },
+    {
+      "audio_s": 5,
+      "input_flac_B": 4173246,
+      "mode": "via_mp3",
+      "rep": 0,
+      "stdout_B": 967992,
+      "first_byte_wall_s": 2.3958789950000323,
+      "total_wall_s": 2.3985948239999857,
+      "wait4_ru_maxrss_KiB_including_possible_preexec_inheritance": 93696,
+      "observed_post_exec_VmHWM_KiB": 33352,
+      "observed_post_exec_VmRSS_KiB": 33328,
+      "proc_samples": 1066
+    }
+  ],
+  "scope": "single Linux host, first byte includes process startup, no sound device, whole generated fixture, OS scheduler influence; wait4 maxrss may include fork/preexec parent memory; post-exec sampled VmHWM is an observed lower bound on final process peak; no fixed-RAM claim"
+}

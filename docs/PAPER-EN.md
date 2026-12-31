@@ -1,12 +1,14 @@
 ---
 title: "TRIA-Codec-RS: a compact Rust audio codec with ternary decision control"
-subtitle: "Version 0.2.4 historical research and CLI-r1 validation addendum"
+subtitle: "Historical version 0.2.4 research; v0.2.5–0.2.6 transition and independent validation"
 author: "DAI0654-TRIA"
 date: "31 December 2026 | Research preprint candidate"
 ---
 # Abstract
 
 TRIA-Codec-RS implements encoding and decoding for a restricted subset of FLAC and MPEG-1 Layer III (MP3) in Rust, with no external Rust crate or foreign-language runtime calls. The system uses signed ternary decisions and multi-digit balanced ternary control in selected encoding decisions while preserving the established external bitstream format. The inspected 0.2.4 source distribution is 91,524 bytes; the MP3 encoder implementation file alone is 85,541 bytes, and the FLAC encoder file 25,794 bytes. The reported stripped executable containing both formats, both directions and command-line utilities is 682,376 bytes. Independent Rust 1.63 recompilation yielded 661,896 B for the plain stripped CLI and 625,032 B for Cargo release (LTO/strip). Minimal single-purpose research front ends separately yielded a 444,808 B MP3 encoder and 379,272 B FLAC encoder. A previous low-frequency cross-decoder error floor was reduced from approximately 30 dB to 59–64 dB on selected 80 and 110 Hz tests following filter-window revision. The development report compares TRIA to LAME at fixed nominal bit rates: all five synthetic diagnostic cases of the final 128 kbps test have higher waveform SNR under its procedure. A sixth, MIDI-derived case was also reported higher. The same report contains negative cases, including a 320 kbps tonal test in which LAME attained 63.70 dB against TRIA's 43.51 dB, and listening preferences that differ from waveform SNR. Independent archive/source inspection, recompilation and 24 FLAC exact-PCM plus 36 MP3 cross-decode tests verify bounded compatibility and measured build sizes, but do not constitute replication of the historical LAME quality benchmark, listening trial or complete standards conformance. 
+
+**Latest follow-up (0.2.6 CLI r1).** Direct FLAC→MP3 conversion, metadata carry-over, band-limited resampling and raw PCM pipe output extend the original work. The independently built unified Linux executable now measures 682,376 B (666.38 KiB), versus 625,032 B for 0.2.4 (a 57,344 B increase). Its narrow CLI r1 correction maintains original 0.2.6 output sizes and tested audio bytes. The PCM pipe is whole-file processing, not fixed-memory streaming; independent sampled memory grows from about 8 MiB (1 second) to about 33 MiB (5 seconds). Section 8 separately documents the newer synthetic tests and limitations. Earlier single-purpose wrapper and LAME comparisons are 0.2.4 measurements. Standard-table derivation and redistribution rights remain unresolved; this is a research candidate, not public release.
 
 # 1. Research question and scope
 
@@ -41,7 +43,7 @@ The v0.2.4 ZIP was acquired from the archived release and inspected independentl
 
 ![Measured source and independent executable sizes; separately measured research wrappers and historical full CLI.](figures/size.png)
 
-Figure 1. Bytes are exact; KB in the graph uses 1,000 B. The historical full CLI is approximately 666.38 KiB; current plain stripped and Cargo results are 646.38 and 610.38 KiB. The independently built minimal single-purpose wrappers invoke the same library API but omit the full command interface, tags and other operations. In a one-second mathematical composite signal, each encoder and decoder wrapper produced byte-identical output to the plain CLI, and the Cargo build matched the plain build. They are not official standalone distributions or raw algorithm code size. The MP3 encode-only wrapper is about 434.38 KiB and FLAC encode-only about 370.38 KiB. Source size is not runtime RAM or output audio size. The whole CLI includes both encoders, both decoders, tagging, WAV helpers, tests and CLI. Independent compilation used official rustc 1.63.0, LLVM 14.0.5, x86-64 GNU/Linux Debian 13, plain optimization and strip, with a second Cargo release LTO/strip measurement. The unstripped plain build was 4,228,744 B. Two independently compiled plain executables had identical lengths but different content hashes; their builds were not bitwise reproducible. The binary is a dynamically linked ELF PIE with libc/libm/libgcc_s/ld-linux; zero external crate dependencies does not mean no OS library dependencies. Different target and build profiles are not interchangeable. There is no equal-function LAME binary-size comparison. In the archived original build Cargo metadata read 0.2.4 while CLI help retained 0.1.7, a version-display defect. This was corrected in CLI r1; see the separately identified Section 7.
+Figure 1. Historical 0.2.4 measurements. Bytes are exact; KB in the graph uses 1,000 B. The historical full CLI is approximately 666.38 KiB; the original 0.2.4 independently built plain stripped and Cargo results were 646.38 and 610.38 KiB. The independently built minimal single-purpose wrappers invoke the same library API but omit the full command interface, tags and other operations. In a one-second mathematical composite signal, each encoder and decoder wrapper produced byte-identical output to the plain CLI, and the Cargo build matched the plain build. They are not official standalone distributions or raw algorithm code size. The MP3 encode-only wrapper is about 434.38 KiB and FLAC encode-only about 370.38 KiB. Source size is not runtime RAM or output audio size. The whole CLI includes both encoders, both decoders, tagging, WAV helpers, tests and CLI. Independent compilation used official rustc 1.63.0, LLVM 14.0.5, x86-64 GNU/Linux Debian 13, plain optimization and strip, with a second Cargo release LTO/strip measurement. The unstripped plain build was 4,228,744 B. Two independently compiled plain executables had identical lengths but different content hashes; their builds were not bitwise reproducible. The binary is a dynamically linked ELF PIE with libc/libm/libgcc_s/ld-linux; zero external crate dependencies does not mean no OS library dependencies. Different target and build profiles are not interchangeable. There is no equal-function LAME binary-size comparison. In the archived original build Cargo metadata read 0.2.4 while CLI help retained 0.1.7, a version-display defect. This was corrected in CLI r1; see the separately identified Section 7.
 
 ## 2.2 Ternary decisions
 
@@ -200,6 +202,91 @@ The valid bit depth of 20 is not a supported native format. Conventional 24-bit 
 
 The inspected standard Huffman codewords are attributed to ISO/IEC 11172-3 Annex B Table B.7; related scalefactor and alias-reduction constants are also present. Exact derivation/acquisition, edition and redistribution entitlement are not independently established. The source-provenance note SOURCE-NOTICE.md documents the open questions, not an expansion or restriction of Apache-2.0 or a legal finding. Interoperability and Kraft/prefix checks confirm behavior rather than grant rights. The publication candidate contains numerical results and authored documents; original codec code and executable release artifacts are separate and public distribution has not been performed. Public release requires the rights/provenance review to be resolved.
 
+# 8. Transcoding, band-limited rate conversion and PCM pipe output (0.2.5–0.2.6)
+
+The original 0.2.4 evaluation and the 0.2.4 CLI-r1 validation in Sections 1–7 remain historical evidence. This section examines later upstream v0.2.5/0.2.6 releases and independent synthetic tests, followed by a separately identified maintenance revision if applicable. No earlier LAME listening or waveform-quality results are reclassified as measurements of the new versions.
+
+## 8.1 Scope of the upstream releases and implementation size
+
+Archive comparison showed that v0.2.4→0.2.5 changed Cargo metadata, lib.rs, main.rs, metadata.rs and added resample.rs. v0.2.5→0.2.6 changed Cargo metadata, lib.rs and main.rs only. The original FLAC/MP3 codec algorithms, N6 and normative codeword tables remained byte-identical. The resampler is shared without changes from 0.2.5 to 0.2.6. The later versions add direct FLAC-to-MP3 transcoding and a PCM-output path, not a novel compression bitstream or general improvement in MP3 sound quality. The 0.2.6 original source ZIP was 97,421 B (21 files, 360,807 B expanded); 15 Rust files total 324,156 B and 8,870 lines.
+
+| Independently measured build | v0.2.4 (CLI r1 same size) | Original v0.2.6 |
+|---|---:|---:|
+| Unified Cargo release, opt3/LTO/strip | 625,032 B | 682,376 B |
+| Plain rustc -O/strip | 661,896 B | 727,432 B |
+| Rust source bytes | 298,910 B (original) | 324,156 B |
+
+The new unified Cargo executable is 57,344 B larger than the original 0.2.4 build, about 666.38 KiB in total, including both encoding and decoding paths, tagging, conversion and PCM pipe operations. Rust 1.63.0 (LLVM14.0.5), Debian 13 x86-64 GNU/Linux, zero external Rust crate dependencies, dynamically linked to system libraries. The original 0.2.6 plain binary was independently reproduced at the same byte size and SHA-256 (2e0738840611a4d7a67d140ece31dc3f32c90d5428d4332705287b9ee2fd4923). The prior single-purpose 0.2.4 wrappers are not current-version measurements. No corresponding LAME or FFmpeg executable-size comparison is established.
+
+## 8.2 Functional flow and resampling mathematics
+
+Unlike the original interface that used a separate WAV file, the transcoder can decode FLAC to an in-memory PCM vector, convert sample rate if necessary, and encode standard MP3 without writing a temporary WAV. Tags and picture data can be read and re-emitted in the relevant output format. The original upstream folder mode converts FLAC files in the immediate directory, including uppercase extension, rather than a recursive tree. PCM pipe output writes raw signed little-endian bytes (s16le or s24le) to stdout, with diagnostics on stderr. There are two distinct listening paths: direct decoded/resampled PCM, and an MP3 preview created using the internal encoder and decoder then converted to the requested rate. The latter is lossy.
+
+![Functional path of the 0.2.6 whole-buffer implementation.](figures/codec026-flow.png)
+
+Figure 6. Logical software pipeline, not a physical DAC path or hardware circuit. The sample vectors and raw byte output are held in memory. The output stream is interoperable at the byte interface, but it is not fixed-memory incremental streaming.
+
+The resampler implements normalized weighted interpolation with a band-limited windowed sinc, a well-established DSP technique [7,8]. For output index m, input-domain center t=m·F_in/F_out. With cutoff parameter c=0.916(F_out/F_in) for downsampling and c=0.94 otherwise, let u=c|t-n|, q=u/32. For 0≤u<32 the prototype weights are
+
+h(u) = sinc(u) I0(8.5 sqrt(1-q²)) / I0(8.5),  sinc(u)=sin(pi·u)/(pi·u). (4)
+
+The algorithm uses a 256-times sampled table (8194 f64 entries, 65,552 B) and interpolates adjacent values. The output is the clipped, normalized weighted sum
+
+y[m] = clip( sum_n x[n]h(c|t-n|) / sum_n h(c|t-n|), -1, +1 ). (5)
+
+Only existing in-range input samples within radius 32/c are accumulated. The integer PCM result is rounded to the target depth; output-length rounding is performed according to the rate ratio. At equal rates the PCM is cloned without resampling. This describes the inspected implementation, including floating point, normalization and finite edges; it does not claim a newly invented filter family or complete frequency-response bounds.
+
+## 8.3 Independent functional and audio-output verification
+
+The following are two independently generated one-second artificial signals, not previously released musical recordings. The main build test used a 997 Hz / 7303 Hz / 48 kHz analytic mixture, 192 kHz stereo 24-bit. Original PCM 1,152,000 B (WAV 1,152,044 B), tagged FLAC 741,361 B, self/cross-decode original PCM exact in all three directions. One process-inclusive run: encode 0.10746 s, decode 0.044609 s. The independent reviewer used a different 1 kHz + 48 kHz 192 kHz stereo 24-bit artificial mixture, obtained tagged FLAC 829,948 B, and independently verified PCM exactness. The sizes are not alternative encoders compared on the same signal; do not compare them as compression efficiency.
+
+In the main test, direct FLAC→MP3 at 192 kbps generated 25,306 B, recognized as 44.1 kHz stereo 192 kbps by ffprobe. Text tags and a one-pixel synthetic PNG cover were retained; invoking the alternative encode-mp3 interface produced identical bytes. A title override retained the other tested metadata and image. The folder test converted two FLAC files including an uppercase extension and ignored the non-FLAC input. In the reviewer's separate signal, the 128 kbps output was 16,901 B; inherited tags and image matched, alternative call gave identical encoded bytes. Transcoding is not lossless, and tests did not use physical audio output hardware.
+
+| Output of one-second input (48 kHz where noted) | Frames | PCM bytes |
+|---|---:|---:|
+| Native 192 kHz / s24le stereo | 192,000 | 1,152,000 |
+| Direct 48 kHz / s24le stereo | 48,000 | 288,000 |
+| Direct 48 kHz / s16le stereo | 48,000 | 192,000 |
+| MP3 128 kbps preview, 48 kHz / s16le | 50,155 | 200,620 |
+| MP3 128 kbps preview, 48 kHz / s24le | 50,155 | 300,930 |
+
+Native PCM was exactly the original samples. Resampled s24le matched the separately generated decode-flac --rate WAV PCM, and s16le matched rounded/clamped depth conversion. Both direct and preview raw bytes were received using the matching FFmpeg raw format/rate/channel specification with exact received output bytes. This is byte-interface equality, not lossless restoration after sample-rate conversion. The MP3 preview produces 50,155 frames, approximately 1.044896 s at 48 kHz (2,155 additional frames, about 44.9 ms). Delay/padding are not removed: gapless playback is not established. For s24le preview the 16-bit decoded PCM is shifted left eight bits; output storage width does not create 24-bit source-equivalent precision. A native 20-bit FLAC with valid CRC/MD5 and exact independent FFmpeg output was rejected with exit 1 and no output. Native depth gates remain 16/24 bits. WAV extensible is not supported. Twenty significant bits in a PCM24 container are a distinct supported representation, not native 20-bit.
+
+The development self-test anti-alias signal was independently reproduced via CLI: 192 kHz (1 kHz + 48 kHz) → 44.1 kHz, left channel, central indices 2000..41999, compared with ideal 1 kHz waveform, **103.971403 dB** SNR. At 48 kHz output with central indices 2000..45999 the same procedure gave **100.326949 dB**. The values are particular reference-waveform SNR, not minimum attenuation over every stopband. Sampled 48 kHz conversion RMS gains demonstrate frequency dependence: 1 kHz -0.0025 dB, 21.8 kHz -4.2653, 23 kHz -25.8554, 24.1 kHz -107.1791, 25.5 kHz -95.1052, 38.1 kHz -111.3828, 48.017 kHz -114.6216, 72 kHz -123.4223 dB. Passband edge loss and phase remain relevant. No global >85 dB response guarantee or audible superiority follows.
+
+## 8.4 Duration-dependent memory and first-byte latency
+
+stream-pcm reads the entire file, decodes to PCM, constructs complete resampling and output vectors, then writes all bytes. For the 1-second 192 kHz stereo to 48 kHz example, simultaneous array-size accounting includes input i32 PCM 1,536,000 B, input f64 planes 3,072,000 B, output f64 planes 768,000 B, up to 384,000 B i32 output, and 65,552 B kernel, plus other buffers and compressed data. These are allocations, not total RAM.
+
+The independent Linux probe sampled post-exec process VmHWM every 2 ms. These are observed lower bounds on actual process peak and exclude potentially inherited pre-exec parent measurements. Three runs at one second, one run at five seconds; time to first byte includes program start and file I/O. The table reports observed memory range or single result and median (1 s) or single (5 s) times.
+
+| Input / mode | Observed peak KiB | First byte (s) | Total (s) |
+|---|---:|---:|---:|
+| 1 s direct | 8056–8124 | 0.11157 | 0.11255 |
+| 1 s MP3 preview | 7996–8060 | 0.47984 | 0.48025 |
+| 5 s direct | 33900 | 0.52494 | 0.52982 |
+| 5 s MP3 preview | 33352 | 2.39588 | 2.39859 |
+
+![Input-duration dependent observed memory and time to first byte.](figures/codec026-memory.png)
+
+Figure 7. These are two finite duration points, not a continuous extrapolation or bound. For 5-second input the observed memory is about 33 MiB and first output arrived almost at completion. The present pipe-capable design is whole-file processing with length-dependent RAM and startup latency, not real-time streaming or a small fixed-memory audio buffer. Physical DAC/Android hardware, audio deadline misses and long inputs are untested.
+
+The original 0.2.6 upstream self-tests and unmodified verify_codec.sh passed (including external 8 FLAC exact-PCM and 12 MP3 threshold checks with FFmpeg 7.1.6). The 5-second 44.1 kHz stereo16 function benchmark reported independently MP3 encode/decode 6.4x/156.7x and FLAC 50.0x/278.9x audio-time rate for the plain build; not file I/O, device deadlines or matched-hardware LAME comparison. The v0.2.6 upstream CLI usage banner shows 0.2.6 but explicit --help/--version were unrecognized (exit 1), FLAC metadata vendor was still 0.1.7; these were inherited issues despite the separate earlier 0.2.4 CLI-r1 revision. Subsequent narrow maintenance is described separately below.
+
+## 8.5 CLI r1 maintenance and final measured sizes
+
+A new r1 for the 0.2.6 source changes only two Rust files: main.rs adds correct explicit help/version handling and revision display, while flac/encoder.rs replaces the same-length vendor string 0.1.7 with 0.2.6. Cargo version remains 0.2.6. All codec algorithms, rate conversion, buffering structure and tables remain unchanged; existing-output overwrite and immediate-directory batch semantics remain unchanged, and collision/overwrite protection is not newly provided. Use fresh output paths in trials.
+
+The final r1 Rust source total was 324,517 B (361 B above the original 0.2.6). Cargo r1 remains 682,376 B, SHA256 ddae57741753082ea2edd3dd9f0475dddd0e63c3ac4f02176fd02540e215c710; separately rebuilt plain r1 remains 727,432 B, SHA256 b4323ce7f70228f1fe2792e251e6aeca2de8079f9cc45d4e6da4dd4f4ac8ccca. Original 0.2.4 and current version are different program capabilities; comparing sizes does not measure RAM or the encoder alone.
+
+![Independently measured unified build sizes across versions.](figures/codec026-size.png)
+
+Figure 8. Unified stripped Cargo and plain rustc executable sizes in bytes (decimal KB axis). The original v0.2.4 CLI-r1 and v0.2.6 CLI-r1 maintenance changes retain the respective sizes of their base versions.
+
+The main r1 regression on the same artificial 192 kHz/24-bit stereo input as the original main build test restored all 1,152,000 PCM bytes on three self/cross paths. Untagged FLAC whole-file bytes matched; tagged FLAC frame bytes (741,048 B) matched and only vendor changed, other text tags and PNG matching. Direct FLAC→MP3 128/192/320 kbps output sizes 16,947/25,306/42,024 B were each exactly equal before and after r1, and the corresponding self/FFmpeg decoded outputs matched. Tag override and two-file batch outputs were equal as well. All five raw paths in Section 8.3 were byte-identical before and after r1 (including the extra 50,155-frame preview and its shifted 16-bit values). The independent reviewer additionally checked 12 cases for each of the r1 Cargo and independent plain builds: correct CLI exits/stdout, vendor-only tagged FLAC change with exact FFmpeg PCM, direct MP3 128/320, 3 rates ×2 depths raw output, two preview depths, --rate WAV and rate0 rejection. The small artificial-signal functional regression is not general conformance. No new 1-second/5-second memory or latency ranking is claimed; Section 8.4 remains the observed base 0.2.6 behavior, not a repeat measurement on r1. The self-test again reproduced the 103.97 dB and 50,155-frame cases; the upstream verification script also completed with all eight FLAC and twelve MP3 external checks, short/long pre-echo and metadata/picture tests passed. See 026-VALIDATION.md, 026-r1-main-features.json and 026-r1-independent-cargo.json / 026-r1-independent-plain.json.
+
+No third-party audio or MIDI is included. The acquisition and redistribution entitlement of standard tables and the derivation of the original filter remain unverified; SOURCE-NOTICE.md remains applicable. The source and built executables are separate from this document-only research candidate. Public release has not been performed. The original 0.2.4 LAME quality and subjective comparisons are not new 0.2.6 results.
+
 # References
 
 [1] M. Q. C. van Beurden and A. Weaver, Free Lossless Audio Codec (FLAC), RFC 9639, 2024. https://www.rfc-editor.org/rfc/rfc9639.html
@@ -213,6 +300,12 @@ The inspected standard Huffman codewords are attributed to ISO/IEC 11172-3 Annex
 [5] ITU-R BS.1116-3, Methods for the subjective assessment of small impairments in audio systems, 2015. https://www.itu.int/rec/R-REC-BS.1116-3-201502-I/en
 
 [6] TRIA-Codec-RS development summary, v0.1.0–v0.2.4 (2026-12-31), internal versioned report, and frozen v0.2.4 source release. See EVIDENCE.md. The original software is not distributed within this publication package.
+
+[7] J. O. Smith III and P. Gossett, A flexible sampling-rate conversion method, ICASSP, 1984. https://doi.org/10.1109/ICASSP.1984.1172555
+
+[8] J. F. Kaiser and R. W. Schafer, On the use of the I0-sinh window for spectrum analysis, IEEE Transactions on Acoustics, Speech, and Signal Processing, 28(1), 1980. https://doi.org/10.1109/TASSP.1980.1163349
+
+[9] TRIA-Codec-RS v0.2.5 and v0.2.6 upstream source and independent build/feature-test records, 2026-12-31. See EVIDENCE.md and 026-VALIDATION.md.
 
 # Attribution, availability and rights
 

@@ -1,0 +1,5 @@
+input_s,mode,repetitions,observed_VmHWM_min_KiB,observed_VmHWM_max_KiB,wall_to_first_byte_s,wall_to_total_s,scope
+1,direct,3,8056,8124,0.111565884,0.112554308,observed post-exec lower bound; time median
+1,mp3_preview,3,7996,8060,0.479838918,0.480253952,observed post-exec lower bound; time median
+5,direct,1,33900,33900,0.524942648,0.529823599,observed post-exec lower bound; single run
+5,mp3_preview,1,33352,33352,2.395878995,2.398594824,observed post-exec lower bound; single run

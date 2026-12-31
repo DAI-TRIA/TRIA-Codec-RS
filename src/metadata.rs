@@ -134,6 +134,32 @@ impl AudioMetadata {
             && self.comment.is_none()
             && self.extra.is_empty()
     }
+
+    /// Return a new `AudioMetadata` inheriting all fields from `self`,
+    /// overriding any field that is `Some` (or non-empty `extra`) in `overrides`.
+    pub fn merge_overrides(&self, overrides: &AudioMetadata) -> AudioMetadata {
+        let mut out = self.clone();
+        if overrides.title.is_some() { out.title = overrides.title.clone(); }
+        if overrides.artist.is_some() { out.artist = overrides.artist.clone(); }
+        if overrides.album.is_some() { out.album = overrides.album.clone(); }
+        if overrides.track.is_some() { out.track = overrides.track.clone(); }
+        if overrides.year.is_some() { out.year = overrides.year.clone(); }
+        if overrides.genre.is_some() { out.genre = overrides.genre.clone(); }
+        if overrides.comment.is_some() { out.comment = overrides.comment.clone(); }
+        if !overrides.extra.is_empty() {
+            for (k, v) in &overrides.extra {
+                if let Some(existing) = out.extra.iter_mut().find(|(ek, _)| ek.eq_ignore_ascii_case(k)) {
+                    existing.1 = v.clone();
+                } else {
+                    out.extra.push((k.clone(), v.clone()));
+                }
+            }
+        }
+        if overrides.cover_art.is_some() {
+            out.cover_art = overrides.cover_art.clone();
+        }
+        out
+    }
 }
 
 /// Encode a 28-bit unsigned integer into 4 synchsafe bytes (ID3v2.4).

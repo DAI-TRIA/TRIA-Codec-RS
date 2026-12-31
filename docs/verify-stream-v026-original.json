@@ -1,0 +1,131 @@
+{
+  "binary_sha256": "2e0738840611a4d7a67d140ece31dc3f32c90d5428d4332705287b9ee2fd4923",
+  "binary_B": 727432,
+  "source_fixture": "arithmetic 1k+48k synthetic diagnostics, not music or recordings",
+  "head": {
+    "--help": {
+      "status": 1,
+      "stdout_B": 0,
+      "stderr_first": "TRIA Toolbox Codec (tria_codec 0.2.6, Apache-2.0)"
+    },
+    "--version": {
+      "status": 1,
+      "stdout_B": 0,
+      "stderr_first": "TRIA Toolbox Codec (tria_codec 0.2.6, Apache-2.0)"
+    }
+  },
+  "tests": [
+    {
+      "test": "tagged original FLAC",
+      "PCM_B": 1152000,
+      "PCM_sha": "7051cbda6d0460d7db0bf38de751f08a5f1445c2b4c31de1adeb58e702a16b15",
+      "FLAC_B": 829948,
+      "vendor": "TRIA-Codec-RS 0.1.7",
+      "ffdecode_exact": true,
+      "wall_s": 0.08586625899999945
+    },
+    {
+      "test": "native-rate FLAC to stdout s24le",
+      "bytes": 1152000,
+      "PCM_exact": true,
+      "wall_s": 0.026249581000001854,
+      "stderr": "TRIA stream-pcm (direct DAC-optimized PCM): <temporary>/master.flac -> stdout (192000 Hz, 2 ch, s24le, 192000 frames, 0.022s)"
+    },
+    {
+      "test": "192k FLAC to 48k",
+      "s24le_B": 288000,
+      "s16le_B": 192000,
+      "frames": 48000,
+      "s24_matches_decode_flac_wave": true,
+      "s16_round_from_24_exact": true,
+      "FFmpeg_pipe_receiver_exact": true,
+      "waveform_SNR_left_middle_dB": 100.32694894812823,
+      "wall_s24_s": 0.09657277900004146,
+      "wall_s16_s": 0.09079915799998162,
+      "stderr": "TRIA stream-pcm (direct DAC-optimized PCM): <temporary>/master.flac -> stdout (48000 Hz, 2 ch, s24le, 48000 frames, 0.093s)"
+    },
+    {
+      "test": "exact self-test signal independently via CLI",
+      "target_fs": 44100,
+      "frames": 44100,
+      "SNR_left_ref_1k_2000_42000_dB": 103.97140336500492,
+      "wall_s": 0.08446827000000212
+    },
+    {
+      "test": "FLAC to MP3 direct; alternative command exact, no temp file",
+      "MP3_B": 16901,
+      "mp3_sha": "977d75c4455cff19a11f8aa66d18714c07ce0cc024962eada9302778460372bc",
+      "FFprobe_FS": "44100",
+      "FFprobe_CBR": "128000",
+      "tags_inherited": true,
+      "attached_pic_and_bytes_exact": true,
+      "wall_s": 0.45670443900002056
+    },
+    {
+      "test": "in-memory MP3 preview",
+      "frames_48k": 50155,
+      "duration_s": 1.0448958333333334,
+      "s16le_B": 200620,
+      "s24le_B": 300930,
+      "manual_MP3_then_stream_exact": true,
+      "s24le_is_shifted_16": true,
+      "FFmpeg_pipe_receiver_exact": true,
+      "wall_s": 0.48822010800000726,
+      "stderr": "TRIA stream-pcm (via TRIA-MP3 128 kbps): <temporary>/master.flac -> stdout (48000 Hz, 2 ch, s16le, 50155 frames, 0.485s)"
+    },
+    {
+      "test": "separate sampled tone response (central RMS, no clipping)",
+      "tone_results": [
+        {
+          "input_Hz": 1000,
+          "output_fs": 48000,
+          "rms_gain_dB": -0.0024878920913844003
+        },
+        {
+          "input_Hz": 21800,
+          "output_fs": 48000,
+          "rms_gain_dB": -4.26532953737102
+        },
+        {
+          "input_Hz": 23000,
+          "output_fs": 48000,
+          "rms_gain_dB": -25.855392988526006
+        },
+        {
+          "input_Hz": 24100,
+          "output_fs": 48000,
+          "rms_gain_dB": -107.17908012437272
+        },
+        {
+          "input_Hz": 25500,
+          "output_fs": 48000,
+          "rms_gain_dB": -95.10519979626325
+        },
+        {
+          "input_Hz": 38100,
+          "output_fs": 48000,
+          "rms_gain_dB": -111.38279518991968
+        },
+        {
+          "input_Hz": 48017,
+          "output_fs": 48000,
+          "rms_gain_dB": -114.62155445036035
+        },
+        {
+          "input_Hz": 72000,
+          "output_fs": 48000,
+          "rms_gain_dB": -123.4222982222323
+        }
+      ],
+      "not_full_band_proof": true
+    },
+    {
+      "test": "true native20 FLAC rejected",
+      "FFmpeg_pcm_exact": true,
+      "ffprobe_bits": 20,
+      "TRIA_exit": 1,
+      "stderr": "[ERROR] FLAC decoder supports 16 or 24 bit PCM, got 20",
+      "output_created": false
+    }
+  ]
+}

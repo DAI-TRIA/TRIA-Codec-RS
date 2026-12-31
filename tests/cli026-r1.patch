@@ -1,0 +1,69 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -29,11 +29,19 @@
+ fn main() {
+     let args: Vec<String> = env::args().collect();
+     if args.len() < 2 {
+-        print_usage(&args[0]);
++        eprintln!("{}", usage(&args[0]));
+         process::exit(1);
+     }
+ 
+     let res = match args[1].as_str() {
++        "--help" if args.len() == 2 => {
++            println!("{}", usage(&args[0]));
++            Ok(())
++        }
++        "--version" if args.len() == 2 => {
++            println!("tria_codec {} (CLI r1)", option_env!("CARGO_PKG_VERSION").unwrap_or("0.2.6"));
++            Ok(())
++        }
+         "self-test" => run_self_test(),
+         "bench" => run_bench(),
+         "encode-flac" => cmd_encode_flac(&args[2..]),
+@@ -44,7 +52,7 @@
+         "decode-mp3" => cmd_decode_mp3(&args[2..]),
+         "read-tags" => cmd_read_tags(&args[2..]),
+         _ => {
+-            print_usage(&args[0]);
++            eprintln!("{}", usage(&args[0]));
+             Err(format!("unknown command: {}", args[1]))
+         }
+     };
+@@ -55,10 +63,11 @@
+     }
+ }
+ 
+-fn print_usage(prog: &str) {
+-    eprintln!(
+-        "TRIA Toolbox Codec (tria_codec {}, Apache-2.0)\n\
++fn usage(prog: &str) -> String {
++    format!(
++        "TRIA Toolbox Codec (tria_codec {} CLI r1, Apache-2.0)\n\
+          Usage:\n\
++           {} --help | --version\n\
+            {} self-test\n\
+            {} bench\n\
+            {} encode-flac <in.wav> <out.flac> [--title S --artist S --album S --track S --year S --genre S --comment S --cover <img.jpg|png>]\n\
+@@ -68,8 +77,8 @@
+            {} stream-pcm  <in.flac|in.mp3|in.wav> [--rate <Hz>] [--via-mp3 128|192|320] [--s24le]\n\
+            {} decode-mp3  <in.mp3> <out.wav>\n\
+            {} read-tags   <in.mp3|in.flac> [--extract-cover <out.img>]",
+-        option_env!("CARGO_PKG_VERSION").unwrap_or("0.2.6"), prog, prog, prog, prog, prog, prog, prog, prog, prog
+-    );
++        option_env!("CARGO_PKG_VERSION").unwrap_or("0.2.6"), prog, prog, prog, prog, prog, prog, prog, prog, prog, prog
++    )
+ }
+ 
+ fn parse_metadata_flags(flags: &[String]) -> Result<Option<AudioMetadata>, String> {
+--- a/src/flac/encoder.rs
++++ b/src/flac/encoder.rs
+@@ -35,7 +35,7 @@
+         .metadata
+         .as_ref()
+         .filter(|m| !m.has_no_text_tags())
+-        .map(|m| encode_vorbis_comment(m, "TRIA-Codec-RS 0.1.7"));
++        .map(|m| encode_vorbis_comment(m, "TRIA-Codec-RS 0.2.6"));
+     let pic_payload = cfg
+         .metadata
+         .as_ref()
