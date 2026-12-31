@@ -35,7 +35,7 @@ through MP3 without writing an MP3 file. Zero external Rust crates.
 
 **定番に、局所的に勝っている。** FFmpeg既定のlibmp3lameとの独立比較（同一デコーダー、人工1秒信号2種）で、公称ビットレート6条件中5条件、TRIAのMP3エンコーダーの波形SNRが上回りました。320 kbps固定複合音では敗北（49.17 dB対77.19 dB）。全面的な優位ではなく、局所的な勝利です。SNRは聴感評価でもありません。
 
-![Waveform SNR vs LAME, five synthetic diagnostics at 128 kbps (historical developer report)](docs/figures/snr.png)
+![Waveform SNR vs LAME, five synthetic diagnostics at 128 kbps (historical developer report)](docs/figures/snr-animated.svg)
 
 **Small.** Both codecs, both directions, tagging, resampling and direct conversion in 682,376 B, zero external Rust crates.
 
