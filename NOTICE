@@ -1,0 +1,5 @@
+TRIA Toolbox Codec (tria_codec)
+Copyright 2026 DAI0654-TRIA
+
+This product includes software developed as part of the TRIA Project
+(Pure-Rust FLAC & MP3 encoder/decoder with N6 universal ternary decision elements).

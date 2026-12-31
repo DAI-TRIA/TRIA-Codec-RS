@@ -1,0 +1,5 @@
+operation,realtime_factor_reported,seconds_for_5s_derived,scope
+MP3 192k encode,10.8,0.462963,function benchmark; 5s stereo 44100 PCM16 I/O excluded; developer report only
+MP3 192k decode,263.8,0.018954,function benchmark; 5s stereo 44100 PCM16 I/O excluded; developer report only
+FLAC encode,90.2,0.055432,function benchmark; 5s stereo 44100 PCM16 I/O excluded; developer report only
+FLAC decode,347.8,0.014376,function benchmark; 5s stereo 44100 PCM16 I/O excluded; developer report only

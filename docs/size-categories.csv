@@ -1,0 +1,13 @@
+category,bytes,KiB,scope
+MP3 encoder source,85541,83.536,source file; not standalone binary
+MP3 decoder source,27692,27.043,source file; not standalone binary
+FLAC encoder source,25794,25.189,source file; not standalone binary
+FLAC decoder source,16390,16.006,source file; not standalone binary
+MP3 module incl tables/API,173170,169.111,shared source incl encoder decoder
+FLAC module incl API,44448,43.406,shared source incl encoder decoder
+Common source incl CLI,81292,79.387,common uncompiled files
+CLI main.rs source,26980,26.348,part of shared source
+Rust total,298910,291.904,"uncompressed Rust source, 14 files"
+Expanded distribution,335561,327.696,"20 files including source, README, license, test"
+Release ZIP,91524,89.379,source ZIP 20 files
+Reported stripped all-in-one execut.,682376,666.383,"developer reported historical binary; new independent builds in separate table"

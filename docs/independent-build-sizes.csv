@@ -1,0 +1,9 @@
+build,bytes,scope
+historical_full_cli_report,682376,developer-reported stripped full CLI
+independent_plain_cli,661896,Rust 1.63 x86-64 Linux -O strip
+independent_cargo_release_cli,625032,Rust 1.63 x86-64 Linux LTO strip
+independent_plain_cli_unstripped,4228744,Rust 1.63 x86-64 Linux -O
+mp3_encoder_only_probe,444808,minimal API wrapper Rust 1.63 -O strip
+mp3_decoder_only_probe,383368,minimal API wrapper Rust 1.63 -O strip
+flac_encoder_only_probe,379272,minimal API wrapper Rust 1.63 -O strip
+flac_decoder_only_probe,371080,minimal API wrapper Rust 1.63 -O strip

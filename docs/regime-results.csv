@@ -1,0 +1,7 @@
+fixture,kbps,TRIA022_dB,TRIA023_dB,LAME_default_dB,scope
+broadband and air,128,21.61,21.96,21.66,development report; FFmpeg decode
+broadband and air,192,25.28,26.16,25.7,development report; FFmpeg decode
+broadband and air,320,29.6,32.57,32.37,development report; FFmpeg decode
+tonal and air,128,31.41,40.16,24.64,development report; FFmpeg decode
+tonal and air,192,31.61,42.81,27.7,development report; FFmpeg decode
+tonal and air,320,31.68,43.51,63.7,development report; FFmpeg decode

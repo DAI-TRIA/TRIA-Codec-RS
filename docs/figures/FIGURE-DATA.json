@@ -1,0 +1,92 @@
+{
+  "attribution": "Historical Gemini development report; actual source and archive lengths checked independently. No audio delivered. Matplotlib, not TRIA drawing engine.",
+  "size": {
+    "category": [
+      "MP3 encoder-only probe",
+      "FLAC encoder-only probe",
+      "Full CLI Cargo build",
+      "Full CLI plain build",
+      "Earlier full CLI (report)",
+      "MP3 encoder source",
+      "FLAC encoder source",
+      "Source ZIP"
+    ],
+    "B": [
+      444808,
+      379272,
+      625032,
+      661896,
+      682376,
+      85541,
+      25794,
+      91524
+    ]
+  },
+  "snr": {
+    "case": [
+      "Distorted guitars",
+      "Cymbal decay",
+      "Bass + kick",
+      "Vocal-like breath",
+      "Hall reverb"
+    ],
+    "tria_0_2_4_dB": [
+      34.95,
+      4.14,
+      25.39,
+      26.4,
+      11.4
+    ],
+    "lame_dB": [
+      25.26,
+      2.95,
+      21.45,
+      23.28,
+      8.14
+    ],
+    "nominal_kbps": 128
+  },
+  "window": {
+    "freq_hz": [
+      80,
+      110,
+      220,
+      440,
+      689,
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "before_dB": [
+      30.21,
+      28.86,
+      36.38,
+      42.08,
+      64.44,
+      64.04,
+      31.34,
+      31.05,
+      76.51
+    ],
+    "after_dB": [
+      64.39,
+      59.41,
+      56.82,
+      51.48,
+      71.98,
+      65.77,
+      42.54,
+      43.27,
+      74.1
+    ],
+    "nominal_kbps": 320
+  },
+  "listening": {
+    "tria": 2,
+    "tie_or_taste": 2,
+    "lame_narrow": 2,
+    "listener_count": 1,
+    "formal_ABX": false
+  }
+}

@@ -1,0 +1,51 @@
+---
+title: "A small audio codec for two standard formats"
+subtitle: "TRIA-Codec-RS 0.2.4 | Illustrated introduction"
+author: "DAI0654-TRIA"
+date: "31 December 2026"
+---
+# What was actually built?
+
+A Rust implementation of two familiar audio formats, FLAC (lossless) and MP3 (lossy), with encoding and decoding for both. It does not need to launch FFmpeg to encode sound. A regular compatible player can decode its supported output; the development tests checked this with FFmpeg. No original recording or large learned model is required inside the codec.
+
+The MP3 encoder decides which spectral information to keep under a limited bit budget. Instead of a single yes/no choice, some controls use three values: decrease, hold, increase. Several ternary digits can express a larger signed priority. It also distinguishes short transients from sustained sound and uses feedback from reconstructed coefficients to choose candidates. This is a different way of making encoding decisions, not a new MP3 file format.
+
+# How small is the encoder?
+
+![Source sizes, full CLI builds and minimal encoder wrappers.](figures/size.png)
+
+- **MP3 encoder-only research executable: 444,808 bytes (434 KiB)**, independently built.
+- **FLAC encoder-only research executable: 379,272 bytes (370 KiB)**, independently built.
+- MP3 encoder implementation file: **85,541 bytes**, approximately 85.5 KB.
+- FLAC encoder implementation file: **25,794 bytes**, approximately 25.8 KB.
+- Both encoder implementation files together: 111,335 bytes. Shared tables and functions are separate.
+- Complete Rust source: 298,910 bytes; complete source ZIP: **91,524 bytes**.
+- Independent full Cargo release: **625,032 bytes (610 KiB)**; plain rustc stripped full CLI: 661,896 bytes. The earlier developer-reported CLI was 682,376 B. Both full builds combine both encoders, both decoders, tagging, WAV helpers, tests and CLI.
+
+The minimal single-purpose front ends were compiled with the same library API (Rust 1.63 x86-64 Linux, -O/strip); they omit the full CLI and are research probes, not separately released software. Source lengths and ZIP were directly checked. The full CLI uses system shared libraries. The two wrappers produced identical encoding/decoding outputs to the full CLI on one mathematical signal. There is no measured equal-function LAME binary-size comparison. Runtime memory is another measure: the current CLI buffers audio, rather than maintaining a tiny fixed streaming workspace.
+
+# How well did it work?
+
+Independent recompilation and tests: FLAC 16/24-bit mono/stereo at 32/44.1/48 kHz restored PCM exactly in 24 of 24 cross-implementation paths. MP3 36 of 36 cross-decode paths ran successfully for the three supported CBR rates and sample rates. These short artificial signals are not listening tests. MP3 cannot restore the original waveform exactly, because it is lossy.
+
+![Five diagnostic waveforms compared at the same nominal 128 kbps.](figures/snr.png)
+
+In five synthetic diagnostic tests, the final encoder had higher waveform SNR than LAME. The largest gap was 9.69 dB on a distorted-guitar diagnostic source. A higher SNR means lower measured waveform error under the evaluation procedure. It does not necessarily mean listeners will prefer the sound; the comparisons are on the development set and have not yet been independently rerun. Equal nominal bitrate does not establish identical file length. In a new independent comparison on two one-second artificial signals and the same FFmpeg decoder, TRIA had higher SNR in five of six tests; LAME won the 320 kbps tone (77.19 vs 49.17 dB). The comparison used no gain correction, so level differences influence SNR. These new results are separate from the historical chart above.
+
+![Specific tone test before and after revising the filter window.](figures/window.png)
+
+A low-frequency problem was substantially reduced in two specific tests: 80 Hz rose from 30.21 to 64.39 dB; 110 Hz from 28.86 to 59.41 dB. The 10 kHz example became slightly worse. A different 320 kbps tonal experiment favored LAME 63.70 vs TRIA 43.51 dB. These are genuine limits, not results to omit.
+
+# What did the listener think?
+
+![The second randomized A/B listening pass: two TRIA preferences, two ambiguous or preference-dependent, two narrow LAME preferences.](figures/listening.png)
+
+The report's second 128 kbps listening session with one listener was mixed. It illustrates why waveform numbers alone are inadequate. A statistically meaningful held-out, double-blind ABX test has not yet been conducted.
+
+Reported benchmark throughput in audio-duration multiples: MP3 192 kbps encode 10.8×, decode 263.8×; FLAC encode 90.2×, decode 347.8×. Independent Cargo retest median (three runs, concurrent system load): MP3 encode/decode 6.4×/172.0×; FLAC 60.8×/220.1×. These are offline function timings, not hardware real-time guarantees or speed comparisons with LAME.
+
+# Next steps
+
+Extend the independent rebuild to further platforms and broaden codec comparisons, pin bitrate/actual bytes, test different sounds and listeners, measure memory usage and expand unsupported formats. More technical data, definitions, limitations and source references are in PAPER-EN.md. Figures are ordinary numerical plots, not produced by a restored TRIA drawing engine.
+
+Created with extensive AI assistance: Gemini implemented and reported the codec; Dots checked its archive/source and prepared the explanation and figures under DAI0654-TRIA's direction. Research evidence does not equal external peer review. Original author-controlled material: Apache-2.0. Third-party materials retain their own terms. No audio, source codec code or private implementation is distributed with this note.

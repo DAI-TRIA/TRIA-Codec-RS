@@ -1,0 +1,807 @@
+{
+  "summary": {
+    "binary_sha256": "ab756fe5bb2f32b15ddae75c34d595e1c4627d277ee9be05fdcf2f6edca72b6b",
+    "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "FLAC_case_count": 12,
+    "FLAC_bidirectional_each_pass": 24,
+    "MP3_case_count": 18,
+    "MP3_cross_direction_count": 36,
+    "MP3_ours_ffmpeg_snr_range_dB": [
+      45.26093267894619,
+      47.13447208859272
+    ],
+    "MP3_lame_ours_snr_range_dB": [
+      25.961269111303764,
+      47.13359345158652
+    ],
+    "scope": "Synthetic nonmusical finite tests only; no equal-cost or subjective quality ranking, standards certification, streaming RAM guarantee, or timing benchmark."
+  },
+  "cases": [
+    {
+      "kind": "FLAC",
+      "fs": 32000,
+      "channels": 1,
+      "bits": 16,
+      "PCM_B": 27526,
+      "ours_B": 12646,
+      "ffmpeg_B": 17391,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.004219016999968517,
+      "ffmpeg_decode_wall_s": 0.10417882100000497
+    },
+    {
+      "kind": "FLAC",
+      "fs": 32000,
+      "channels": 1,
+      "bits": 24,
+      "PCM_B": 41289,
+      "ours_B": 27531,
+      "ffmpeg_B": 30564,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.005602844999998524,
+      "ffmpeg_decode_wall_s": 0.11659955400000399
+    },
+    {
+      "kind": "FLAC",
+      "fs": 32000,
+      "channels": 2,
+      "bits": 16,
+      "PCM_B": 55052,
+      "ours_B": 23543,
+      "ffmpeg_B": 30094,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.007236368999997467,
+      "ffmpeg_decode_wall_s": 0.1146942129999502
+    },
+    {
+      "kind": "FLAC",
+      "fs": 32000,
+      "channels": 2,
+      "bits": 24,
+      "PCM_B": 82578,
+      "ours_B": 55446,
+      "ffmpeg_B": 53852,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.009904605999963678,
+      "ffmpeg_decode_wall_s": 0.10834558800002014
+    },
+    {
+      "kind": "FLAC",
+      "fs": 44100,
+      "channels": 1,
+      "bits": 16,
+      "PCM_B": 37932,
+      "ours_B": 14409,
+      "ffmpeg_B": 18849,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.018685593999975936,
+      "ffmpeg_decode_wall_s": 0.10763980400002993
+    },
+    {
+      "kind": "FLAC",
+      "fs": 44100,
+      "channels": 1,
+      "bits": 24,
+      "PCM_B": 56898,
+      "ours_B": 35928,
+      "ffmpeg_B": 34297,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.015898358000015378,
+      "ffmpeg_decode_wall_s": 0.12153623400001834
+    },
+    {
+      "kind": "FLAC",
+      "fs": 44100,
+      "channels": 2,
+      "bits": 16,
+      "PCM_B": 75864,
+      "ours_B": 29261,
+      "ffmpeg_B": 29391,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.00926685800004634,
+      "ffmpeg_decode_wall_s": 0.11094292299998187
+    },
+    {
+      "kind": "FLAC",
+      "fs": 44100,
+      "channels": 2,
+      "bits": 24,
+      "PCM_B": 113796,
+      "ours_B": 69415,
+      "ffmpeg_B": 60565,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.012547795999978462,
+      "ffmpeg_decode_wall_s": 0.09324964199998931
+    },
+    {
+      "kind": "FLAC",
+      "fs": 48000,
+      "channels": 1,
+      "bits": 16,
+      "PCM_B": 41286,
+      "ours_B": 15890,
+      "ffmpeg_B": 22831,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.006120753000004697,
+      "ffmpeg_decode_wall_s": 0.10798077299995157
+    },
+    {
+      "kind": "FLAC",
+      "fs": 48000,
+      "channels": 1,
+      "bits": 24,
+      "PCM_B": 61929,
+      "ours_B": 40065,
+      "ffmpeg_B": 40443,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.00724936799997522,
+      "ffmpeg_decode_wall_s": 0.10943547599998737
+    },
+    {
+      "kind": "FLAC",
+      "fs": 48000,
+      "channels": 2,
+      "bits": 16,
+      "PCM_B": 82572,
+      "ours_B": 30846,
+      "ffmpeg_B": 38254,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.01177624700000024,
+      "ffmpeg_decode_wall_s": 0.11244556799999827
+    },
+    {
+      "kind": "FLAC",
+      "fs": 48000,
+      "channels": 2,
+      "bits": 24,
+      "PCM_B": 123858,
+      "ours_B": 74704,
+      "ffmpeg_B": 74691,
+      "ours_ffmpeg_exact": true,
+      "ffmpeg_ours_exact": true,
+      "encode_wall_s": 0.02426483799996504,
+      "ffmpeg_decode_wall_s": 0.09619049999997742
+    },
+    {
+      "kind": "MP3",
+      "fs": 32000,
+      "channels": 1,
+      "kbps": 128,
+      "PCM_B": 39686,
+      "ours_B": 10944,
+      "lame_B": 11564,
+      "ffprobe": {
+        "sample_rate": 32000,
+        "channels": 1,
+        "bit_rate": 128000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.999996584164175,
+        "snr_dB": 45.45711007864627,
+        "gain_RMS": 0.999950548724929,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999955959648074,
+        "snr_dB": 25.964790556742315,
+        "gain_RMS": 0.9499535864036809,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "encode_wall_s": 0.03909541199999467,
+      "ffmpeg_decode_wall_s": 0.10677010900002415
+    },
+    {
+      "kind": "MP3",
+      "fs": 32000,
+      "channels": 1,
+      "kbps": 192,
+      "PCM_B": 39686,
+      "ours_B": 16416,
+      "lame_B": 17324,
+      "ffprobe": {
+        "sample_rate": 32000,
+        "channels": 1,
+        "bit_rate": 192000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.999996583695451,
+        "snr_dB": 45.45670380213305,
+        "gain_RMS": 0.999950401423183,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999966216591418,
+        "snr_dB": 30.31433616082247,
+        "gain_RMS": 0.9699574789815955,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "encode_wall_s": 0.054340436000018144,
+      "ffmpeg_decode_wall_s": 0.10260052199998881
+    },
+    {
+      "kind": "MP3",
+      "fs": 32000,
+      "channels": 1,
+      "kbps": 320,
+      "PCM_B": 39686,
+      "ours_B": 27360,
+      "lame_B": 28844,
+      "ffprobe": {
+        "sample_rate": 32000,
+        "channels": 1,
+        "bit_rate": 320000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.999996583695451,
+        "snr_dB": 45.45670380213305,
+        "gain_RMS": 0.999950401423183,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999965811852668,
+        "snr_dB": 45.44758579519436,
+        "gain_RMS": 0.999963368510044,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "encode_wall_s": 0.0584484770000131,
+      "ffmpeg_decode_wall_s": 0.10230737599999884
+    },
+    {
+      "kind": "MP3",
+      "fs": 32000,
+      "channels": 2,
+      "kbps": 128,
+      "PCM_B": 79372,
+      "ours_B": 10944,
+      "lame_B": 11564,
+      "ffprobe": {
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 128000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999964048567751,
+        "snr_dB": 45.26093267894619,
+        "gain_RMS": 0.9998302252933172,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999963945189376,
+        "snr_dB": 25.961269111303764,
+        "gain_RMS": 0.9499336211738435,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "encode_wall_s": 0.11073494800001527,
+      "ffmpeg_decode_wall_s": 0.10249117900002602
+    },
+    {
+      "kind": "MP3",
+      "fs": 32000,
+      "channels": 2,
+      "kbps": 192,
+      "PCM_B": 79372,
+      "ours_B": 16416,
+      "lame_B": 17324,
+      "ffprobe": {
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 192000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999965639544427,
+        "snr_dB": 45.369697487711626,
+        "gain_RMS": 0.9999287597427186,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999966216591418,
+        "snr_dB": 30.310276012794773,
+        "gain_RMS": 0.9699530317523704,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "encode_wall_s": 0.06485497599999235,
+      "ffmpeg_decode_wall_s": 0.07468857100002424
+    },
+    {
+      "kind": "MP3",
+      "fs": 32000,
+      "channels": 2,
+      "kbps": 320,
+      "PCM_B": 79372,
+      "ours_B": 27360,
+      "lame_B": 28844,
+      "ffprobe": {
+        "sample_rate": 32000,
+        "channels": 2,
+        "bit_rate": 320000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999965704660885,
+        "snr_dB": 45.36912313239085,
+        "gain_RMS": 0.9999326922638239,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999965811852668,
+        "snr_dB": 45.35014757649638,
+        "gain_RMS": 0.9999547257913359,
+        "compared_frames": 16643,
+        "input_frames": 19843,
+        "decoded_frames": 21888
+      },
+      "encode_wall_s": 0.06584517900000719,
+      "ffmpeg_decode_wall_s": 0.09670519800005195
+    },
+    {
+      "kind": "MP3",
+      "fs": 44100,
+      "channels": 1,
+      "kbps": 128,
+      "PCM_B": 54690,
+      "ours_B": 10448,
+      "lame_B": 10910,
+      "ffprobe": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bit_rate": 128000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999891607251543,
+        "snr_dB": 46.15388260397464,
+        "gain_RMS": 1.000016017012676,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999893848924082,
+        "snr_dB": 25.98590135681402,
+        "gain_RMS": 0.9500284772580185,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "encode_wall_s": 0.03940347100001418,
+      "ffmpeg_decode_wall_s": 0.09561550699999088
+    },
+    {
+      "kind": "MP3",
+      "fs": 44100,
+      "channels": 1,
+      "kbps": 192,
+      "PCM_B": 54690,
+      "ours_B": 15673,
+      "lame_B": 16343,
+      "ffprobe": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bit_rate": 192000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999891661495026,
+        "snr_dB": 46.15784305829099,
+        "gain_RMS": 1.0000178880024053,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999891401902606,
+        "snr_dB": 30.350733470884354,
+        "gain_RMS": 0.9700183306030301,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "encode_wall_s": 0.05474313899998151,
+      "ffmpeg_decode_wall_s": 0.0893648250000183
+    },
+    {
+      "kind": "MP3",
+      "fs": 44100,
+      "channels": 1,
+      "kbps": 320,
+      "PCM_B": 54690,
+      "ours_B": 26122,
+      "lame_B": 27210,
+      "ffprobe": {
+        "sample_rate": 44100,
+        "channels": 1,
+        "bit_rate": 320000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999891661495026,
+        "snr_dB": 46.15784305829099,
+        "gain_RMS": 1.0000178880024053,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999892880094439,
+        "snr_dB": 46.16900137877664,
+        "gain_RMS": 1.0000175251803662,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "encode_wall_s": 0.04156197200001088,
+      "ffmpeg_decode_wall_s": 0.10303490000001148
+    },
+    {
+      "kind": "MP3",
+      "fs": 44100,
+      "channels": 2,
+      "kbps": 128,
+      "PCM_B": 109380,
+      "ours_B": 10448,
+      "lame_B": 10910,
+      "ffprobe": {
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 128000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999868199577239,
+        "snr_dB": 45.60051604386335,
+        "gain_RMS": 0.999726735009861,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999890938369393,
+        "snr_dB": 25.98594763951393,
+        "gain_RMS": 0.9500399741840443,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "encode_wall_s": 0.1069658890000369,
+      "ffmpeg_decode_wall_s": 0.09827571800002488
+    },
+    {
+      "kind": "MP3",
+      "fs": 44100,
+      "channels": 2,
+      "kbps": 192,
+      "PCM_B": 109380,
+      "ours_B": 15673,
+      "lame_B": 16343,
+      "ffprobe": {
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 192000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999891408159126,
+        "snr_dB": 46.05012157675651,
+        "gain_RMS": 0.9999694762620723,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999892686091606,
+        "snr_dB": 30.354290915959396,
+        "gain_RMS": 0.9700368957060208,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "encode_wall_s": 0.07036451799996257,
+      "ffmpeg_decode_wall_s": 0.09012876200000619
+    },
+    {
+      "kind": "MP3",
+      "fs": 44100,
+      "channels": 2,
+      "kbps": 320,
+      "PCM_B": 109380,
+      "ours_B": 26122,
+      "lame_B": 27210,
+      "ffprobe": {
+        "sample_rate": 44100,
+        "channels": 2,
+        "bit_rate": 320000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999892919994945,
+        "snr_dB": 46.09601238850148,
+        "gain_RMS": 1.0000131986536707,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999892880094439,
+        "snr_dB": 46.09368161435192,
+        "gain_RMS": 1.000017109127341,
+        "compared_frames": 24145,
+        "input_frames": 27345,
+        "decoded_frames": 28800
+      },
+      "encode_wall_s": 0.07628647699999647,
+      "ffmpeg_decode_wall_s": 0.06948232299998836
+    },
+    {
+      "kind": "MP3",
+      "fs": 48000,
+      "channels": 1,
+      "kbps": 128,
+      "PCM_B": 59526,
+      "ours_B": 10368,
+      "lame_B": 10796,
+      "ffprobe": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_rate": 128000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999859915093204,
+        "snr_dB": 47.12793055915739,
+        "gain_RMS": 1.000044794672663,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999860813194249,
+        "snr_dB": 25.99878032643028,
+        "gain_RMS": 0.9500572929404694,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "encode_wall_s": 0.039361064999980044,
+      "ffmpeg_decode_wall_s": 0.10848037300002034
+    },
+    {
+      "kind": "MP3",
+      "fs": 48000,
+      "channels": 1,
+      "kbps": 192,
+      "PCM_B": 59526,
+      "ours_B": 15552,
+      "lame_B": 16172,
+      "ffprobe": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_rate": 192000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999859991631654,
+        "snr_dB": 47.13447208859272,
+        "gain_RMS": 1.0000414907467103,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999861594347516,
+        "snr_dB": 30.38583364173845,
+        "gain_RMS": 0.9700620555267282,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "encode_wall_s": 0.06854156499997544,
+      "ffmpeg_decode_wall_s": 0.09525793000000249
+    },
+    {
+      "kind": "MP3",
+      "fs": 48000,
+      "channels": 1,
+      "kbps": 320,
+      "PCM_B": 59526,
+      "ours_B": 25920,
+      "lame_B": 26924,
+      "ffprobe": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "bit_rate": 320000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999859991631654,
+        "snr_dB": 47.13447208859272,
+        "gain_RMS": 1.0000414907467103,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999860865744957,
+        "snr_dB": 47.13359345158652,
+        "gain_RMS": 1.0000698272032984,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "encode_wall_s": 0.03837969100004557,
+      "ffmpeg_decode_wall_s": 0.09927603900001714
+    },
+    {
+      "kind": "MP3",
+      "fs": 48000,
+      "channels": 2,
+      "kbps": 128,
+      "PCM_B": 119052,
+      "ours_B": 10368,
+      "lame_B": 10796,
+      "ffprobe": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_rate": 128000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999842531026117,
+        "snr_dB": 46.29386227731668,
+        "gain_RMS": 0.9997471445024789,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999864066618985,
+        "snr_dB": 26.001608100271657,
+        "gain_RMS": 0.9500920538952664,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "encode_wall_s": 0.10066161499997861,
+      "ffmpeg_decode_wall_s": 0.10804307600000129
+    },
+    {
+      "kind": "MP3",
+      "fs": 48000,
+      "channels": 2,
+      "kbps": 192,
+      "PCM_B": 119052,
+      "ours_B": 15552,
+      "lame_B": 16172,
+      "ffprobe": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_rate": 192000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.9999856802375671,
+        "snr_dB": 46.90424267327381,
+        "gain_RMS": 0.9999780616850469,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999861666653213,
+        "snr_dB": 30.382758439886604,
+        "gain_RMS": 0.9700664576690188,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "encode_wall_s": 0.09683085699998628,
+      "ffmpeg_decode_wall_s": 0.0911183469999628
+    },
+    {
+      "kind": "MP3",
+      "fs": 48000,
+      "channels": 2,
+      "kbps": 320,
+      "PCM_B": 119052,
+      "ours_B": 25920,
+      "lame_B": 26924,
+      "ffprobe": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "bit_rate": 320000,
+        "codec_name": "mp3"
+      },
+      "ours_ffmpeg_result": {
+        "lag_samples": 1057,
+        "corr_left_unmcentered": 0.999986060958038,
+        "snr_dB": 46.937768542428714,
+        "gain_RMS": 1.0000313913367445,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "lame_ours_result": {
+        "lag_samples": 1105,
+        "corr_left_unmcentered": 0.9999860865744957,
+        "snr_dB": 46.93373013660669,
+        "gain_RMS": 1.0000644372370826,
+        "compared_frames": 26563,
+        "input_frames": 29763,
+        "decoded_frames": 31104
+      },
+      "encode_wall_s": 0.07965818100001343,
+      "ffmpeg_decode_wall_s": 0.09964085699999714
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Hz,TRIA022_Kaiser_dB,TRIA023_reported_WLS_dB,delta_dB,scope
+80,30.21,64.39,34.18,320k encoder to FFmpeg; not measured anew
+110,28.86,59.41,30.55,320k encoder to FFmpeg; not measured anew
+220,36.38,56.82,20.44,320k encoder to FFmpeg; not measured anew
+440,42.08,51.48,9.4,320k encoder to FFmpeg; not measured anew
+689,64.44,71.98,7.54,320k encoder to FFmpeg; not measured anew
+1000,64.04,65.77,1.73,320k encoder to FFmpeg; not measured anew
+2000,31.34,42.54,11.2,320k encoder to FFmpeg; not measured anew
+5000,31.05,43.27,12.22,320k encoder to FFmpeg; not measured anew
+10000,76.51,74.1,-2.41,320k encoder to FFmpeg; not measured anew

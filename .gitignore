@@ -1,0 +1,10 @@
+/target/
+/rebuild.*/
+/*.wav
+/*.mp3
+/*.flac
+/*.raw
+/*.pcm
+/*.zip
+/toolchain/
+/tmp/

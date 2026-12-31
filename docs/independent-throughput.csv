@@ -1,0 +1,5 @@
+operation,historical_report_xRT,independent_cargo_median_xRT,independent_plain_median_xRT,scope
+FLAC encode,90.2,60.8,64.1,independent 3 trials; 5-second artificial PCM; offline function; concurrent load
+FLAC decode,347.8,220.1,299.8,same
+MP3 192 kbps encode,10.8,6.4,6.8,same
+MP3 decode,263.8,172.0,166.2,same
