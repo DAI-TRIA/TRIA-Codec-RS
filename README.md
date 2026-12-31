@@ -20,6 +20,18 @@
 - **RAW PCM出力** — ヘッダなしs16le／s24le、プレイヤーへパイプ可能
 - **タグ付け** — メタデータ・カバー画像対応
 
+### Why it stands out
+
+- **Locally beats the standard encoder:** in an independent comparison against FFmpeg's default libmp3lame (same decoder, two artificial one-second signals), TRIA's MP3 encoder had higher waveform SNR in **5 of 6** nominal-bitrate tests. It lost the 320 kbps fixed-tone test (49.17 dB vs LAME's 77.19 dB) — the win is local, not universal, and SNR is not a listening score.
+- **File size:** both codecs, both directions, tagging, resampling and direct conversion in **682,376 B** with zero external Rust crates.
+- **Encode speed:** 5-second 44.1 kHz stereo function benchmark (file I/O excluded): FLAC encode **67.4× realtime**, MP3 192 kbps encode **7.6× realtime**; decode 349.8× / 161.3×.
+
+### 何が凄いのか
+
+- **定番エンコーダーに局所的に勝っている:** FFmpeg既定のlibmp3lameとの独立比較（同一デコーダー、人工1秒信号2種）で、公称ビットレート6条件中**5条件**でTRIAのMP3エンコーダーの波形SNRが上回りました。320 kbps固定複合音では敗北（49.17 dB対77.19 dB）しており、全面的な優位ではなく局所的な勝利です。SNRは聴感評価でもありません。
+- **ファイルサイズ:** 両コーデック・双方向・タグ・リサンプル・直接変換込みで**682,376 B**、外部Rustクレート0。
+- **エンコード速度:** 5秒44.1 kHzステレオの関数ベンチ（ファイルI/O除く）で、FLACエンコード**実時間の67.4倍**、MP3 192 kbpsエンコード**7.6倍**。デコードは349.8倍／161.3倍。
+
 [English](#english) | [日本語](#日本語)
 
 ## English
