@@ -1,5 +1,25 @@
 # TRIA-Codec-RS
 
+**A FLAC + MP3 codec in one small Rust binary (682,376 B, zero external crates).**
+
+- **FLAC encode / decode** — lossless, exact PCM restoration in tested cases
+- **MP3 encode / decode** — MPEG-1 Layer III, CBR 128/192/320 kbps
+- **Direct FLAC → MP3 conversion** — including folder batch conversion, tags and cover art carried over
+- **Play a FLAC file through MP3** — `stream-pcm --via-mp3` outputs MP3-preview PCM without creating an MP3 file first
+- **Sample-rate conversion** — band-limited sinc resampling
+- **Raw PCM output** — headerless s16le / s24le for piping into a player
+- **Tagging** — metadata and cover art support
+
+**FLACとMP3、両方のコーデックを1つの小さなRustバイナリ（682,376 B、外部クレート0）に収めた実装です。**
+
+- **FLACエンコード／デコード** — 可逆、試験条件でPCM完全一致
+- **MP3エンコード／デコード** — MPEG-1 Layer III、CBR 128/192/320 kbps
+- **FLAC→MP3直接変換** — フォルダ一括変換、タグ・カバー画像の引継ぎ対応
+- **FLACファイルをMP3経由で再生** — `stream-pcm --via-mp3` でMP3ファイルを作らずにMP3プレビューPCMを出力
+- **サンプルレート変換** — 帯域制限sincリサンプル
+- **RAW PCM出力** — ヘッダなしs16le／s24le、プレイヤーへパイプ可能
+- **タグ付け** — メタデータ・カバー画像対応
+
 [English](#english) | [日本語](#日本語)
 
 ## English
