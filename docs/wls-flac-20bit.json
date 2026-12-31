@@ -1,0 +1,39 @@
+{
+  "binary_sha": "59c4369a1f982f3cd699dc24d3d506f86540584fb36ea498759a558d274b661f",
+  "rows": [
+    {
+      "case": "native PCM24",
+      "fs": 192000,
+      "frames": 16403,
+      "PCM_SHA": "b3d7af763b32e51a81ec48adf2df1dd460cfbf75c3be165a93539ea780fbb503",
+      "PCM_B": 98418,
+      "FLAC_B": 85598,
+      "exact_self_and_cross_both_directions": true
+    },
+    {
+      "case": "20 significant bits stored as PCM24",
+      "fs": 192000,
+      "frames": 16403,
+      "PCM_SHA": "c3ce41b92ca05ae2195ce0253bd2d7eb7e2e08ec0df1b404c80bd80f08abe9eb",
+      "PCM_B": 98418,
+      "FLAC_B": 85598,
+      "exact_self_and_cross_both_directions": true
+    },
+    {
+      "case": "WAVE_FORMAT_EXTENSIBLE 20 valid/24 storage",
+      "FFmpeg_decode_exact": true,
+      "TRIA_encode_status": 1,
+      "stderr": "[ERROR] unsupported WAV format tag 65534 (only PCM=1 supported)",
+      "created_output": false
+    },
+    {
+      "case": "native 20-bit FLAC",
+      "FFmpeg_decode_exact": true,
+      "ffprobe_raw_bits": "20",
+      "TRIA_decode_status": 1,
+      "stderr": "[ERROR] FLAC decoder supports 16 or 24 bit PCM, got 20",
+      "created_output": false,
+      "FLAC_sha": "b2765986a16b5868ad08f0ca1c27a8f60fd144f5133d9cb8a05eee0e68f4cf8d"
+    }
+  ]
+}

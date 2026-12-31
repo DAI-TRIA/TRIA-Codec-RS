@@ -1,0 +1,17 @@
+H(0)                    : 1.000000000000
+h[256]                  : 1.794443840383e-02
+Passband ripple <=0.4fc : 7.029e-04
+Power-comp max error    : 9.180e-04
+Stopband >= 2.0*fc      : -78.96 dB
+Stopband >= 2.2*fc      : -98.29 dB
+Butterfly ratios |H(fc+dw)/H(fc-dw)| vs |c_i|:
+  i=0: generated=0.8179  |c_i|=0.6000  diff=+0.2179
+  i=1: generated=0.5340  |c_i|=0.5350  diff=-0.0010
+  i=2: generated=0.3309  |c_i|=0.3300  diff=+0.0009
+  i=3: generated=0.1878  |c_i|=0.1850  diff=+0.0028
+  i=4: generated=0.0940  |c_i|=0.0950  diff=-0.0010
+  i=5: generated=0.0399  |c_i|=0.0410  diff=-0.0011
+  i=6: generated=0.0137  |c_i|=0.0142  diff=-0.0005
+  i=7: generated=0.0035  |c_i|=0.0037  diff=-0.0002
+Verify against src/mp3/tables.rs: max_abs_diff = 4.751e-15
+[PASS] exact reproducible match (<= 1e-11)

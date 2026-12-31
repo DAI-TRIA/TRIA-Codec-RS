@@ -1,0 +1,33 @@
+rustc 1.63.0 (4b91a6ea7 2022-08-08)
+binary: rustc
+commit-hash: 4b91a6ea7258a947e59c6522cd5898e7c0a6a88f
+commit-date: 2022-08-08
+host: x86_64-unknown-linux-gnu
+release: 1.63.0
+LLVM version: 14.0.5
+cargo 1.63.0 (fd9c4297c 2022-07-01)
+   Compiling tria_codec v0.2.6 (<source>)
+    Finished release [optimized] target(s) in 11.36s
+682376 bytes
+59c4369a1f982f3cd699dc24d3d506f86540584fb36ea498759a558d274b661f  tria_codec
+tria_codec: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=23bda672824727fb3252be0bd7c83e01f9516a38, for GNU/Linux 3.2.0, stripped
+tria_codec 0.2.6 (CLI r1)
+=== TRIA Codec Self-Test ===
+[PASS] N6 ternary EDMC gates + Multi-Beat Balanced Ternary (Beat2 9-state, Beat3 27-state)
+[PASS] CRC-8 / CRC-16 / RFC 1321 MD5
+[PASS] All 16 MP3 Huffman base tables + Count1 A (Kraft sum == 1.0, prefix-free)
+[PASS] FLAC 16-bit 1ch bit-exact + Vorbis Comment (88200 -> 35712 bytes, 40.5%, N6 pred=10/1/0)
+[PASS] FLAC 16-bit 2ch bit-exact + Vorbis Comment (176400 -> 70503 bytes, 40.0%, N6 pred=21/1/0)
+[PASS] FLAC 24-bit 1ch bit-exact + Vorbis Comment (132300 -> 82630 bytes, 62.5%, N6 pred=7/4/0)
+[PASS] FLAC 24-bit 2ch bit-exact + Vorbis Comment (264600 -> 177386 bytes, 67.0%, N6 pred=14/8/0)
+[PASS] MP3 128 kbps 1ch + ID3v2.4 (17007 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=77.70 dB)
+[PASS] MP3 192 kbps 1ch + ID3v2.4 (25366 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=77.72 dB)
+[PASS] MP3 320 kbps 1ch + ID3v2.4 (42084 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=77.72 dB)
+[PASS] MP3 128 kbps 2ch + ID3v2.4 (17007 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=62.89 dB)
+[PASS] MP3 192 kbps 2ch + ID3v2.4 (25366 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=70.14 dB)
+[PASS] MP3 320 kbps 2ch + ID3v2.4 (42084 bytes, 40 frames, short_gr=0, lag=1057, corr=1.00000, SNR=70.86 dB)
+[PASS] MP3 Short-block pre-echo check (128k): short_gr=1, pre-echo RMS -61.2 dB (Short ON) vs -36.3 dB (Long-only)
+[PASS] Direct FLAC->MP3 (44.1 kHz, tags+cover preserved, 192k SNR=70.14 dB)
+[PASS] Hi-Res 192 kHz / 24-bit FLAC->MP3 (LPF anti-alias SNR=103.97 dB, 25077 bytes MP3)
+[PASS] DAC 192k->48k decode & FLAC->TRIA-MP3(128k)->48k PCM preview (50155 frames)
+=== ALL SELF-TESTS PASSED ===
